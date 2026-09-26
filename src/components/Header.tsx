@@ -46,7 +46,7 @@ export function Header() {
         <nav className={`desktop-nav ${open ? "is-open" : ""}`} aria-label="Main navigation">
           {links.map((link) => (
             <a key={link.href} href={link.href} aria-label={link.home ? "Home" : undefined} className={`${link.home ? "home-pill" : "nav-pill"} ${active === link.href ? "active" : ""}`} onClick={() => { setActive(link.href); setOpen(false); }}>
-              {link.home ? <Image src="/farvez-profile-neon.png" alt="" width={1231} height={1278} className="nav-home-logo" /> : link.label}
+              {link.home ? <Image src="/farvez-profile-neon.webp" alt="" width={1231} height={1278} className="nav-home-logo" /> : link.label}
             </a>
           ))}
         </nav>

@@ -23,7 +23,7 @@ export function Hero() {
         </div>
         <aside className="profile-panel" aria-label="Profile summary">
           <div className="portrait-stage">
-            <Image src="/farvez-profile-neon.png" alt="Farvez Hossen portrait framed by a glowing green triangle" width={1231} height={1278} priority className="profile-photo" />
+            <Image src="/farvez-profile-neon.webp" alt="Farvez Hossen portrait framed by a glowing green triangle" width={1231} height={1278} priority className="profile-photo" />
           </div>
           <div className="stat-grid">{stats.map(([number, label]) => <div className="stat" key={label}><strong>{number}</strong><span>{label}</span></div>)}</div>
         </aside>
