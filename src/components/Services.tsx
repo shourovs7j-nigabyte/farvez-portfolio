@@ -16,7 +16,6 @@ export function Services() {
               <div className="gig-details">
                 <div className="gig-copy"><h3>{gig.title}</h3><p>{gig.description}</p></div>
                 <div className="gig-bottom">
-                  <span className="gig-price">From<strong>US${gig.price} <small>/ project</small></strong></span>
                   <span className="gig-cta">View gig <span aria-hidden="true">↗</span></span>
                 </div>
               </div>
