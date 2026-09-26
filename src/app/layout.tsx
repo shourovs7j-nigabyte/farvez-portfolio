@@ -5,6 +5,11 @@ import { SparkBackground } from "@/components/SparkBackground";
 export const metadata: Metadata = {
   title: "Farvez Hossen | Full Stack & AI Development Agency",
   description: "Farvez Hossen builds mobile apps, AI products, SaaS platforms, websites, and business automations.",
+  icons: {
+    icon: [{ url: "/favicon.png", type: "image/png" }],
+    shortcut: "/favicon.png",
+    apple: "/favicon.png",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
