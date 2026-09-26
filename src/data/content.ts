@@ -14,7 +14,7 @@ export const gigs: Gig[] = [
     "description": "Mobile app development for Android and iOS, including AI app creation.",
     "price": 205,
     "url": "https://www.fiverr.com/farvez_hossen/reskin-and-modify-android-app-or-setup-codecanyon-code?ref_ctx_id=f3dc35a5d6ea4825805b0cf99f147605&pckg_id=1&source=seller_page",
-    "image": "/assets/gigs/cross-platform-executive-chair.png",
+    "image": "/assets/gigs/cross-platform-executive-chair.webp",
     "imageWidth": 1536,
     "imageHeight": 1024
   },
@@ -24,7 +24,7 @@ export const gigs: Gig[] = [
     "description": "AI mobile app development, AI chatbots, and intelligent app experiences.",
     "price": 395,
     "url": "https://www.fiverr.com/farvez_hossen/do-ai-mobile-app-development-ai-chatbot-ai-website-ai-saas-as-ai-developer?ref_ctx_id=6a017643669a4b39a41d5e158b93d276&pckg_id=1&source=seller_page",
-    "image": "/assets/gigs/ai-mobile-hd.jpeg",
+    "image": "/assets/gigs/ai-mobile-hd.webp",
     "imageWidth": 4000,
     "imageHeight": 2416
   },
@@ -34,7 +34,7 @@ export const gigs: Gig[] = [
     "description": "Modern mobile app and website UI/UX design using Figma.",
     "price": 295,
     "url": "https://www.fiverr.com/farvez_hossen/do-ui-ux-design-for-mobile-app-and-website-design-using-figma?ref_ctx_id=6a017643669a4b39a41d5e158b93d276&pckg_id=1&source=seller_page",
-    "image": "/assets/gigs/app-design-hd.jpeg",
+    "image": "/assets/gigs/app-design-hd.webp",
     "imageWidth": 4000,
     "imageHeight": 2416
   },
@@ -44,7 +44,7 @@ export const gigs: Gig[] = [
     "description": "AI-powered SaaS, websites, cross-platform apps, and full-stack development.",
     "price": 250,
     "url": "https://www.fiverr.com/farvez_hossen/do-an-ai-job-portal-recruitment-website-with-resume-cover-letter-matching?ref_ctx_id=6a017643669a4b39a41d5e158b93d276&pckg_id=1&source=seller_page",
-    "image": "/assets/gigs/ai-websites-hd.png",
+    "image": "/assets/gigs/ai-websites-hd.webp",
     "imageWidth": 1536,
     "imageHeight": 1024
   },
@@ -54,7 +54,7 @@ export const gigs: Gig[] = [
     "description": "AI agents, n8n workflows, RAG chatbots, and business automation.",
     "price": 295,
     "url": "https://www.fiverr.com/farvez_hossen/build-n8n-automation-n8n-ai-agent-n8n-workflow-automation-api-integrations?ref_ctx_id=6a017643669a4b39a41d5e158b93d276&pckg_id=1&source=seller_page",
-    "image": "/assets/gigs/automation-hd.jpeg",
+    "image": "/assets/gigs/automation-hd.webp",
     "imageWidth": 4000,
     "imageHeight": 2416
   },
@@ -64,7 +64,7 @@ export const gigs: Gig[] = [
     "description": "3D mobile games, VR games, and metaverse experiences for Meta Quest.",
     "price": 995,
     "url": "https://www.fiverr.com/farvez_hossen/develop-ai-fitness-app-ai-nutrition-app-diet-app-and-meal-plan-for-you?ref_ctx_id=6a017643669a4b39a41d5e158b93d276&pckg_id=1&source=seller_page",
-    "image": "/assets/gigs/game-creation-hd.png",
+    "image": "/assets/gigs/game-creation-hd.webp",
     "imageWidth": 1536,
     "imageHeight": 1024
   }
