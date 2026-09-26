@@ -35,8 +35,6 @@ export function Header() {
       setActive(current);
     };
     update();
-    // Next.js can hydrate after the browser's initial hash jump. Reapply it
-    // once the sections exist so direct links land on the requested section.
     const hashTarget = window.location.hash.slice(1);
     if (hashTarget) {
       requestAnimationFrame(() => {
@@ -59,7 +57,7 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <a className="wordmark inbox-pill" href={fiverrInbox} target="_blank" rel="noopener noreferrer">FIVERR INBOX <span aria-hidden="true">↗</span></a>
+        <a className="inbox-pill" href={fiverrInbox} target="_blank" rel="noopener noreferrer" style={{ height: 56, minWidth: 190, border: 0, borderRadius: 8, background: "#404145", color: "#fff", fontFamily: "inherit", fontSize: 15, fontWeight: 700, letterSpacing: 0, boxShadow: "none", backdropFilter: "none" }}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 3 3.8 10.1c-.9.4-.8 1.7.2 2l4.6 1.4 1.4 4.6c.3 1 1.6 1.1 2 .2L21 3Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><path d="m8.7 13.5 5.1-4.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>Contact me</a>
         <button className="menu-toggle" type="button" aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>{open ? "✕" : "☰"}</button>
       </div>
     </header>
