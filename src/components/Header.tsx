@@ -35,6 +35,15 @@ export function Header() {
       setActive(current);
     };
     update();
+    // Next.js can hydrate after the browser's initial hash jump. Reapply it
+    // once the sections exist so direct links land on the requested section.
+    const hashTarget = window.location.hash.slice(1);
+    if (hashTarget) {
+      requestAnimationFrame(() => {
+        document.getElementById(hashTarget)?.scrollIntoView({ block: "start", behavior: "auto" });
+        update();
+      });
+    }
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, []);
