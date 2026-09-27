@@ -59,14 +59,15 @@ export function Header() {
     };
     update();
     const hashTarget = window.location.hash.slice(1);
+    let hashTimer: number | undefined;
     if (hashTarget) {
-      requestAnimationFrame(() => {
+      hashTimer = window.setTimeout(() => {
         (hashTarget === "why-me" ? document.querySelector("#why-me .world-map-live") : document.getElementById(hashTarget))?.scrollIntoView({ block: "start", behavior: "auto" });
         update();
-      });
+      }, 150);
     }
     window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    return () => { window.removeEventListener("scroll", update); window.clearTimeout(hashTimer); };
   }, []);
 
   useEffect(() => {
