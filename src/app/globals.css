@@ -110,3 +110,29 @@ img { display:block; max-width:100% }
 .site-header .inbox-pill { display:inline-flex!important; align-items:center; justify-content:center; gap:9px; height:43px!important; min-height:43px!important; padding:0 18px!important; border:1px solid rgba(163,255,18,.32)!important; border-radius:999px!important; background:rgba(9,12,7,.96)!important; color:#f3f6f1!important; box-shadow:inset 0 1px rgba(255,255,255,.1),0 8px 24px rgba(0,0,0,.17)!important; font-family:Manrope,Arial,sans-serif; font-size:12px; font-weight:800; letter-spacing:.12em; line-height:1; white-space:nowrap; text-transform:none }
 .site-header .inbox-pill svg { display:block; width:16px; height:16px; flex:none }
 @media(max-width:650px) { .site-header .inbox-pill { padding:0 12px!important; font-size:11px; letter-spacing:.03em } }
+
+
+/* Cursor motion on the portrait logo and hero headline. */
+@media (hover:hover) and (pointer:fine) {
+  .home-pill { transform-style:preserve-3d; transition:transform .16s ease-out,filter .2s ease }
+  .home-pill:hover,.home-pill:focus-visible { transform:perspective(700px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateY(-2px); filter:drop-shadow(0 8px 14px rgba(163,255,18,.18)) }
+  .hero h1 { transform-origin:center center; transform:perspective(1100px) rotateX(var(--hero-tilt-x,0deg)) rotateY(var(--hero-tilt-y,0deg)); transition:transform .14s ease-out,filter .32s; will-change:transform }
+  .hero h1:hover { transform:perspective(1100px) rotateX(var(--hero-tilt-x,0deg)) rotateY(var(--hero-tilt-y,0deg)) translateY(-3px) scale(1.01); filter:drop-shadow(0 10px 20px rgba(163,255,18,.3)) }
+}
+.nav-home-logo { animation:navLogoSlowTurn 300s linear infinite; transform-origin:center }
+@keyframes navLogoSlowTurn { to { transform:rotate(360deg) } }
+
+/* One even, translucent neon tint across each card. */
+@media (hover:hover) {
+  .gig-card:hover,.client-card:hover,.app-card:hover,.automation-card:hover,.proof-card:hover,.tech-group:hover,.review-card:hover,.map-stats-live>div:hover,
+  .gig-card:focus-within,.client-card:focus-within,.app-card:focus-within,.automation-card:focus-within,.proof-card:focus-within,.tech-group:focus-within,.review-card:focus-within {
+    background:rgba(163,255,18,.14)!important;
+    backdrop-filter:blur(14px) saturate(120%);
+    -webkit-backdrop-filter:blur(14px) saturate(120%);
+    border-color:rgba(190,255,120,.62);
+    box-shadow:inset 0 1px rgba(255,255,255,.14),0 8px 24px rgba(113,214,0,.1)
+  }
+  .gig-card:hover h3,.client-card:hover h3,.app-card:hover h3,.automation-card:hover h3,.proof-card:hover h3,.tech-group:hover h3,.review-card:hover .review-top strong,.review-card:hover blockquote { color:#f3ffe8!important }
+  .gig-card:hover p,.client-card:hover p,.automation-card:hover p,.proof-card:hover p,.review-card:hover .review-top span { color:#dce9d0!important }
+}
+@media (prefers-reduced-motion:reduce) { .nav-home-logo { animation:none!important } .hero h1,.home-pill { transition:none!important } }
