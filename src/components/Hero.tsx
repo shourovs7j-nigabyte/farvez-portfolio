@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRef, type PointerEvent } from "react";
 import { fiverrProfile } from "@/data/content";
 
-const title = "Building apps, AI systems, and websites that feel ready for business.";
+const title = "Technology that works. Experiences people remember.";
 function CursorLetterHeading() {
   const heading = useRef<HTMLHeadingElement>(null);
   const frame = useRef<number>(0);
