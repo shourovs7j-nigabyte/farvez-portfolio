@@ -17,6 +17,29 @@ const links = [
 export function Header() {
   const [active, setActive] = useState("#home");
   const [open, setOpen] = useState(false);
+  const [idle, setIdle] = useState(false);
+
+  useEffect(() => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    let timer: number;
+    const wake = () => {
+      setIdle(false);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (!document.querySelector(".site-header:focus-within")) setIdle(true);
+      }, 2400);
+    };
+    wake();
+    window.addEventListener("pointermove", wake, { passive: true });
+    window.addEventListener("keydown", wake);
+    window.addEventListener("focusin", wake);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("pointermove", wake);
+      window.removeEventListener("keydown", wake);
+      window.removeEventListener("focusin", wake);
+    };
+  }, []);
 
   useEffect(() => {
     const update = () => {
@@ -38,7 +61,7 @@ export function Header() {
     const hashTarget = window.location.hash.slice(1);
     if (hashTarget) {
       requestAnimationFrame(() => {
-        document.getElementById(hashTarget)?.scrollIntoView({ block: "start", behavior: "auto" });
+        (hashTarget === "why-me" ? document.querySelector("#why-me .world-map-live") : document.getElementById(hashTarget))?.scrollIntoView({ block: "start", behavior: "auto" });
         update();
       });
     }
@@ -69,22 +92,21 @@ export function Header() {
       };
     };
     const detachLogo = attachTilt(document.querySelector<HTMLElement>(".home-pill"), "--tilt", 8);
-    const detachHeadline = attachTilt(document.querySelector<HTMLElement>(".hero h1"), "--hero-tilt", 2.5);
-    return () => { detachLogo(); detachHeadline(); };
+    return () => { detachLogo(); };
   }, []);
 
   return (
-    <header className="site-header">
+    <header className={`site-header${idle && !open ? " is-idle" : ""}`}>
       <div className="header-inner">
-        <a className="wordmark brand-pill" href={fiverrProfile} target="_blank" rel="noopener noreferrer" aria-label="Open Farvez Fiverr profile">FARVEZ <span className="brand-f">f</span></a>
+        <a className="wordmark brand-pill" href={fiverrProfile} target="_blank" rel="noopener noreferrer" aria-label="Open Farvez Fiverr profile">FARVEZ</a>
         <nav className={`desktop-nav ${open ? "is-open" : ""}`} aria-label="Main navigation">
           {links.map((link) => (
-            <a key={link.href} href={link.href} aria-label={link.home ? "Home" : undefined} className={`${link.home ? "home-pill" : "nav-pill"} ${active === link.href ? "active" : ""}`} onClick={() => { setActive(link.href); setOpen(false); }}>
+            <a key={link.href} href={link.href} aria-label={link.home ? "Home" : undefined} className={`${link.home ? "home-pill" : "nav-pill"} ${active === link.href ? "active" : ""}`} onClick={(event) => { setActive(link.href); setOpen(false); if (link.href === "#why-me") { event.preventDefault(); history.replaceState(null, "", link.href); document.querySelector("#why-me .world-map-live")?.scrollIntoView({ block: "start", behavior: "smooth" }); } }}>
               {link.home ? <Image src="/farvez-profile-neon.webp" alt="" width={1231} height={1278} className="nav-home-logo" /> : link.label}
             </a>
           ))}
         </nav>
-        <a className="inbox-pill" href={fiverrInbox} target="_blank" rel="noopener noreferrer" style={{ height: 56, minWidth: 190, border: 0, borderRadius: 8, background: "#404145", color: "#fff", fontFamily: "inherit", fontSize: 15, fontWeight: 700, letterSpacing: 0, boxShadow: "none", backdropFilter: "none" }}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 3 3.8 10.1c-.9.4-.8 1.7.2 2l4.6 1.4 1.4 4.6c.3 1 1.6 1.1 2 .2L21 3Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><path d="m8.7 13.5 5.1-4.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>Contact me</a>
+        <a className="inbox-pill" href={fiverrInbox} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 3 3.8 10.1c-.9.4-.8 1.7.2 2l4.6 1.4 1.4 4.6c.3 1 1.6 1.1 2 .2L21 3Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><path d="m8.7 13.5 5.1-4.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>FIVERR INBOX</a>
         <button className="menu-toggle" type="button" aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>{open ? "✕" : "☰"}</button>
       </div>
     </header>
