@@ -136,3 +136,18 @@ img { display:block; max-width:100% }
   .gig-card:hover p,.client-card:hover p,.automation-card:hover p,.proof-card:hover p,.review-card:hover .review-top span { color:#dce9d0!important }
 }
 @media (prefers-reduced-motion:reduce) { .nav-home-logo { animation:none!important } .hero h1,.home-pill { transition:none!important } }
+
+/* Cursor-responsive individual hero letters. */
+.hero h1,.hero h1:hover{transform:none!important;filter:none!important;will-change:auto}
+.hero-letter{display:inline-block;position:relative;transform:translate3d(var(--letter-x,0px),var(--letter-y,0px),0) scale(var(--letter-scale,1));transition:transform .22s cubic-bezier(.2,.8,.2,1),filter .22s;transform-origin:center 80%}
+.hero-letter:hover{z-index:1;filter:drop-shadow(0 0 13px rgba(163,255,18,.75))}.hero-space{white-space:pre}
+/* A clear map view once the pointer rests. */
+.site-header{transition:transform .42s cubic-bezier(.22,.7,.2,1),opacity .35s}.site-header.is-idle{transform:translateY(calc(-100% - 8px));opacity:0;pointer-events:none}
+#why-me .world-map-live{scroll-margin-top:88px}
+.brand-pill,.inbox-pill{position:relative;overflow:hidden}.brand-pill{min-width:147px;letter-spacing:.2em;font-size:12px}
+.brand-pill::after,.inbox-pill::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.16) 50%,transparent 70%);transform:translateX(-140%);transition:transform .65s;pointer-events:none}
+.brand-pill:hover::after,.brand-pill:focus-visible::after,.inbox-pill:hover::after,.inbox-pill:focus-visible::after{transform:translateX(140%)}
+.hero-actions .button-primary{position:relative;overflow:hidden;isolation:isolate}.hero-actions .button-primary::after{content:"";position:absolute;inset:-55% auto -55% -55%;width:40%;transform:skewX(-24deg) translateX(-240%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.62),transparent);transition:transform .75s ease;pointer-events:none}
+.hero-actions .button-primary:hover::after,.hero-actions .button-primary:focus-visible::after{transform:skewX(-24deg) translateX(500%)}
+@media(max-width:650px){.brand-pill{min-width:0;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.hero-letter,.site-header,.brand-pill::after,.inbox-pill::after,.hero-actions .button-primary::after{transition:none!important}}
