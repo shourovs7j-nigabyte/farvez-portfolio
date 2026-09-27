@@ -31,7 +31,7 @@ function CursorLetterHeading() {
     });
   }
   return <h1 ref={heading} onPointerMove={followPointer} onPointerLeave={resetLetters} aria-label={title}>
-    {Array.from(title).map((letter, index) => letter === " " ? <span className="hero-space" aria-hidden="true" key={index}> </span> : <span className="hero-letter" aria-hidden="true" key={index}>{letter}</span>)}
+    {title.split(" ").map((word, wordIndex) => <span className="hero-word" aria-hidden="true" key={wordIndex}>{Array.from(word).map((letter, letterIndex) => <span className="hero-letter" key={letterIndex}>{letter}</span>)}</span>)}
   </h1>;
 }
 
