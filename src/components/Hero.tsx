@@ -1,5 +1,39 @@
+"use client";
+
 import Image from "next/image";
+import { useRef, type PointerEvent } from "react";
 import { fiverrProfile } from "@/data/content";
+
+const title = "Building apps, AI systems, and websites that feel ready for business.";
+function CursorLetterHeading() {
+  const heading = useRef<HTMLHeadingElement>(null);
+  const frame = useRef<number>(0);
+  function resetLetters() {
+    cancelAnimationFrame(frame.current);
+    heading.current?.querySelectorAll<HTMLElement>(".hero-letter").forEach((letter) => {
+      letter.style.setProperty("--letter-x", "0px"); letter.style.setProperty("--letter-y", "0px"); letter.style.setProperty("--letter-scale", "1");
+    });
+  }
+  function followPointer(event: PointerEvent<HTMLHeadingElement>) {
+    if (event.pointerType === "touch") return;
+    const { clientX, clientY } = event;
+    cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame(() => {
+      heading.current?.querySelectorAll<HTMLElement>(".hero-letter").forEach((letter) => {
+        const bounds = letter.getBoundingClientRect();
+        const dx = clientX - (bounds.left + bounds.width / 2);
+        const dy = clientY - (bounds.top + bounds.height / 2);
+        const force = Math.max(0, 1 - Math.hypot(dx, dy) / 105);
+        letter.style.setProperty("--letter-x", (-dx * force * .12) + "px");
+        letter.style.setProperty("--letter-y", (-12 * force) + "px");
+        letter.style.setProperty("--letter-scale", String(1 + .13 * force));
+      });
+    });
+  }
+  return <h1 ref={heading} onPointerMove={followPointer} onPointerLeave={resetLetters} aria-label={title}>
+    {Array.from(title).map((letter, index) => letter === " " ? <span className="hero-space" aria-hidden="true" key={index}> </span> : <span className="hero-letter" aria-hidden="true" key={index}>{letter}</span>)}
+  </h1>;
+}
 
 const stats = [
   ["1000+", "5-Star Reviews"],
@@ -13,7 +47,7 @@ export function Hero() {
     <section className="hero section" id="home">
       <div className="container hero-grid">
         <div className="hero-content">
-          <h1>Building apps, AI systems, and websites that feel ready for business.</h1>
+          <CursorLetterHeading />
           <p>I build fast, secure, and user-friendly Flutter apps, AI chatbots, React Native apps, and custom business websites, from elegant UI/UX design to full deployment.</p>
           <div className="hero-actions">
             <a className="button button-primary" href={fiverrProfile} target="_blank" rel="noopener noreferrer">View Fiverr Profile <span aria-hidden="true">↗</span></a>
