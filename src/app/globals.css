@@ -151,3 +151,5 @@ img { display:block; max-width:100% }
 .hero-actions .button-primary:hover::after,.hero-actions .button-primary:focus-visible::after{transform:skewX(-24deg) translateX(500%)}
 @media(max-width:650px){.brand-pill{min-width:0;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.hero-letter,.site-header,.brand-pill::after,.inbox-pill::after,.hero-actions .button-primary::after{transition:none!important}}
+
+#why-me{scroll-margin-top:-80px}
