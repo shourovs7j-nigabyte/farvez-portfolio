@@ -1,4 +1,4 @@
-type SectionHeadingProps = { kicker?: string; title: string; description: string };
+type SectionHeadingProps = { kicker?: string; title: string; description?: string };
 
 export function SectionHeading({ kicker, title, description }: SectionHeadingProps) {
   return (
@@ -7,7 +7,7 @@ export function SectionHeading({ kicker, title, description }: SectionHeadingPro
         {kicker && <span className="section-kicker">{kicker}</span>}
         <h2>{title}</h2>
       </div>
-      <p>{description}</p>
+      {description && <p>{description}</p>}
     </div>
   );
 }
