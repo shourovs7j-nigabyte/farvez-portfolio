@@ -21,6 +21,11 @@
       <stop offset=".55" stop-color="#aaff35"/>
       <stop offset="1" stop-color="#3edbb6"/>
     </linearGradient>
+    <linearGradient id="depth" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17392d"/>
+      <stop offset=".45" stop-color="#537650"/>
+      <stop offset="1" stop-color="#0a231b"/>
+    </linearGradient>
     <filter id="glow" x="-65%" y="-65%" width="230%" height="230%">
       <feGaussianBlur stdDeviation="12"/>
     </filter>
@@ -35,6 +40,9 @@
 
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
     <g stroke="#83ff18" stroke-width="94" opacity=".64" filter="url(#glow)"><use href="#right"/><use href="#left"/></g>
+    <g transform="translate(17 6)" stroke="url(#depth)" stroke-width="89" opacity=".98"><use href="#right"/><use href="#left"/></g>
+    <g transform="translate(15 5)" stroke="#b4e58a" stroke-width="83" opacity=".56"><use href="#right"/><use href="#left"/></g>
+    <g transform="translate(10 3)" stroke="#1d4638" stroke-width="85"><use href="#right"/><use href="#left"/></g>
     <g stroke="#21513a" stroke-width="88" opacity=".94"><use href="#right"/><use href="#left"/></g>
     <g stroke="url(#rim)" stroke-width="82"><use href="#right"/><use href="#left"/></g>
     <g stroke="url(#glass)" stroke-width="74" opacity=".94"><use href="#right"/><use href="#left"/></g>
