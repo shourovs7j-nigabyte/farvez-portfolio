@@ -5,14 +5,14 @@
     <path id="left" d="M 208 198 L 95 300 L 208 402"/>
     <path id="slash" d="M 318 166 L 242 434"/>
     <path id="right" d="M 352 198 L 465 300 L 352 402"/>
-    <linearGradient id="glass" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#e6ffb3"/><stop offset=".2" stop-color="#a3ff12"/><stop offset=".48" stop-color="#71d600"/><stop offset=".73" stop-color="#baff62"/><stop offset="1" stop-color="#a3ff12"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#e6ffb3"/><stop offset=".2" stop-color="#baff5a"/><stop offset=".48" stop-color="#71d600"/><stop offset=".73" stop-color="#baff62"/><stop offset="1" stop-color="#baff5a"/></linearGradient>
     <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="11"/></filter>
   </defs>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <g stroke="#a3ff12" stroke-width="38" opacity=".48" filter="url(#glow)"><use href="#left"/><use href="#slash"/><use href="#right"/></g>
+    <g stroke="#baff5a" stroke-width="38" opacity=".48" filter="url(#glow)"><use href="#left"/><use href="#slash"/><use href="#right"/></g>
     <g transform="translate(11 12)" stroke="#0a271a" stroke-width="35"><use href="#left"/><use href="#slash"/><use href="#right"/></g>
     <g transform="translate(7 7)" stroke="#376f25" stroke-width="32"><use href="#left"/><use href="#slash"/><use href="#right"/></g>
-    <g stroke="#b5ff55" stroke-width="32"><use href="#left"/><use href="#slash"/><use href="#right"/></g>
+    <g stroke="#baff5a" stroke-width="32"><use href="#left"/><use href="#slash"/><use href="#right"/></g>
     <g stroke="#183b17" stroke-width="25"><use href="#left"/><use href="#slash"/><use href="#right"/></g>
     <g stroke="url(#glass)" stroke-width="20"><use href="#left"/><use href="#slash"/><use href="#right"/></g>
     <g stroke="#f2ffd8" stroke-width="3" opacity=".65"><use href="#left"/><use href="#slash"/><use href="#right"/></g>
