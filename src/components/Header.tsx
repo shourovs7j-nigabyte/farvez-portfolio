@@ -9,7 +9,7 @@ const links = [
   { href: "#client-work", label: "SaaS | Website" },
   { href: "#live-projects", label: "AI | Apps" },
   { href: "#home", label: "Home", home: true },
-  { href: "#automation", label: "AI Automations" },
+  { href: "#project-follow", label: "Project Follow" },
   { href: "#why-me", label: "Why Me?" },
   { href: "#reviews", label: "Reviews" },
 ];
@@ -58,6 +58,8 @@ export function Header() {
       setActive(current);
     };
     update();
+    // Next.js can hydrate after the browser's initial hash jump. Reapply it
+    // once the sections exist so direct links land on the requested section.
     const hashTarget = window.location.hash.slice(1);
     let hashTimer: number | undefined;
     if (hashTarget) {
@@ -76,12 +78,26 @@ export function Header() {
         <a className="wordmark brand-pill" href={fiverrProfile} target="_blank" rel="noopener noreferrer" aria-label="Open Farvez Fiverr profile">FARVEZ</a>
         <nav className={`desktop-nav ${open ? "is-open" : ""}`} aria-label="Main navigation">
           {links.map((link) => (
-            <a key={link.href} href={link.href} aria-label={link.home ? "Home" : undefined} className={`${link.home ? "home-pill" : "nav-pill"} ${active === link.href ? "active" : ""}`} onClick={(event) => { setActive(link.href); setOpen(false); if (link.href === "#why-me") { event.preventDefault(); history.replaceState(null, "", link.href); document.querySelector("#why-me .world-map-live")?.scrollIntoView({ block: "start", behavior: "smooth" }); } }}>
+            <a
+              key={link.href}
+              href={link.href}
+              aria-label={link.home ? "Home" : undefined}
+              className={`${link.home ? "home-pill" : "nav-pill"} ${active === link.href ? "active" : ""}`}
+              onClick={(event) => {
+                setActive(link.href);
+                setOpen(false);
+                if (link.href === "#why-me") {
+                  event.preventDefault();
+                  history.replaceState(null, "", link.href);
+                  document.querySelector("#why-me .world-map-live")?.scrollIntoView({ block: "start", behavior: "smooth" });
+                }
+              }}
+            >
               {link.home ? <Image src="/farvez-profile-neon.webp" alt="" width={1231} height={1278} className="nav-home-logo" /> : link.label}
             </a>
           ))}
         </nav>
-        <a className="inbox-pill" href={fiverrInbox} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 3 3.8 10.1c-.9.4-.8 1.7.2 2l4.6 1.4 1.4 4.6c.3 1 1.6 1.1 2 .2L21 3Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><path d="m8.7 13.5 5.1-4.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>FIVERR INBOX</a>
+        <a className="inbox-pill" href={fiverrInbox} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3 11 18-8-8 18-2.5-7.5L3 11Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><path d="m10.5 13.5 5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>FIVERR INBOX</a>
         <button className="menu-toggle" type="button" aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>{open ? "✕" : "☰"}</button>
       </div>
     </header>
