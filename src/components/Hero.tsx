@@ -35,6 +35,20 @@ function CursorLetterHeading() {
   </h1>;
 }
 
+function tiltLogo(event: PointerEvent<HTMLDivElement>) {
+  if (event.pointerType === "touch" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const bounds = event.currentTarget.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+  const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+  event.currentTarget.style.setProperty("--hero-tilt-x", `${-y * 20}deg`);
+  event.currentTarget.style.setProperty("--hero-tilt-y", `${x * 20}deg`);
+}
+
+function resetLogo(event: PointerEvent<HTMLDivElement>) {
+  event.currentTarget.style.setProperty("--hero-tilt-x", "0deg");
+  event.currentTarget.style.setProperty("--hero-tilt-y", "0deg");
+}
+
 const stats = [
   ["1000+", "5-Star Reviews"],
   ["49%", "World Domination"],
@@ -56,7 +70,7 @@ export function Hero() {
           <div className="rating-line"><span className="rating-stars" aria-label="5 out of 5 stars">★★★★★</span><span>5.0 <i /> 1000+ reviews <i /> Top Rated Agency</span></div>
         </div>
         <aside className="profile-panel" aria-label="Profile summary">
-          <div className="portrait-stage">
+          <div className="portrait-stage hero-3d-stage" onPointerMove={tiltLogo} onPointerLeave={resetLogo}>
             <Image src="/hero-code-glass.svg" alt="Farvez logo: opposing neon glass code chevrons with two sparkles" width={560} height={600} priority className="profile-photo hero-code-logo" />
           </div>
           <div className="stat-grid">{stats.map(([number, label]) => <div className="stat" key={label}><strong>{number}</strong><span>{label}</span></div>)}</div>
