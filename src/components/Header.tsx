@@ -70,32 +70,6 @@ export function Header() {
     return () => { window.removeEventListener("scroll", update); window.clearTimeout(hashTimer); };
   }, []);
 
-  useEffect(() => {
-    const attachTilt = (element: HTMLElement | null, prefix: string, degrees: number) => {
-      if (!element) return () => {};
-      const move = (event: PointerEvent) => {
-        if (event.pointerType === "touch") return;
-        const bounds = element.getBoundingClientRect();
-        const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
-        const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
-        element.style.setProperty(prefix + "-x", (-y * degrees) + "deg");
-        element.style.setProperty(prefix + "-y", (x * degrees) + "deg");
-      };
-      const leave = () => {
-        element.style.setProperty(prefix + "-x", "0deg");
-        element.style.setProperty(prefix + "-y", "0deg");
-      };
-      element.addEventListener("pointermove", move);
-      element.addEventListener("pointerleave", leave);
-      return () => {
-        element.removeEventListener("pointermove", move);
-        element.removeEventListener("pointerleave", leave);
-      };
-    };
-    const detachLogo = attachTilt(document.querySelector<HTMLElement>(".home-pill"), "--tilt", 8);
-    return () => { detachLogo(); };
-  }, []);
-
   return (
     <header className={`site-header${idle && !open ? " is-idle" : ""}`}>
       <div className="header-inner">
