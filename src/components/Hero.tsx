@@ -71,7 +71,7 @@ export function Hero() {
         </div>
         <aside className="profile-panel" aria-label="Profile summary">
           <div className="portrait-stage hero-3d-stage" onPointerMove={tiltLogo} onPointerLeave={resetLogo}>
-            <Image src="/hero-code-glass.svg" alt="Farvez logo: opposing neon glass code chevrons with two sparkles" width={560} height={600} priority className="profile-photo hero-code-logo" />
+            <Image src="/hero-code-glass.svg" alt="Farvez logo: two interlocked neon glass triangle frames pointing left and right" width={560} height={600} priority className="profile-photo hero-code-logo" />
           </div>
           <div className="stat-grid">{stats.map(([number, label]) => <div className="stat" key={label}><strong>{number}</strong><span>{label}</span></div>)}</div>
         </aside>
