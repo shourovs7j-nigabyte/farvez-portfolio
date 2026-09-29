@@ -186,3 +186,8 @@ img { display:block; max-width:100% }
 /* Wrap whole animated words while retaining letter movement. */
 .hero-word{display:inline-block;white-space:nowrap;margin-right:.24em}
 .hero-word:last-child{margin-right:0}
+
+/* Extruded hero glass responds to the pointer in 3D. */
+.hero-3d-stage{perspective:950px;transform-style:preserve-3d}
+.hero-3d-stage .hero-code-logo{transform:rotateX(var(--hero-tilt-x,0deg)) rotateY(var(--hero-tilt-y,0deg));transform-style:preserve-3d;transition:transform .32s ease-out;will-change:transform}
+@media(prefers-reduced-motion:reduce){.hero-3d-stage .hero-code-logo{transform:none;transition:none;will-change:auto}}
