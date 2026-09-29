@@ -1,31 +1,101 @@
 "use client";
+
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { proofPoints } from "@/data/content";
 import { SectionHeading } from "./SectionHeading";
+import { HoverLetters } from "./HoverLetters";
 
 type Country = { name: string; x: number; y: number };
+type Route = { id: number; from: Country; to: Country };
+
 const countries: Country[] = [
   {name:"United States",x:22,y:30},{name:"Canada",x:23,y:23},{name:"Mexico",x:25,y:39},{name:"Brazil",x:33,y:61},{name:"Argentina",x:34,y:72},{name:"Chile",x:30,y:69},{name:"Colombia",x:29,y:48},{name:"Peru",x:30,y:55},
   {name:"United Kingdom",x:49,y:25},{name:"Ireland",x:48,y:24},{name:"France",x:50,y:28},{name:"Spain",x:49,y:32},{name:"Portugal",x:48,y:33},{name:"Netherlands",x:51,y:25},{name:"Belgium",x:50,y:27},{name:"Germany",x:52,y:26},{name:"Switzerland",x:52,y:29},{name:"Italy",x:53,y:31},{name:"Luxembourg",x:51,y:28},{name:"Sweden",x:53,y:19},{name:"Norway",x:52,y:18},{name:"Denmark",x:52,y:23},{name:"Finland",x:56,y:19},{name:"Poland",x:55,y:26},{name:"Austria",x:54,y:29},{name:"Czechia",x:54,y:27},{name:"Romania",x:57,y:32},{name:"Greece",x:56,y:36},{name:"Turkey",x:59,y:34},{name:"Ukraine",x:59,y:27},{name:"Iceland",x:46,y:17},{name:"Estonia",x:56,y:23},{name:"Latvia",x:56,y:24},{name:"Lithuania",x:55,y:25},
-  {name:"United Arab Emirates",x:63,y:38},{name:"Saudi Arabia",x:61,y:40},{name:"Israel",x:59,y:38},{name:"Egypt",x:56,y:40},{name:"South Africa",x:56,y:67},{name:"Nigeria",x:53,y:47},{name:"Kenya",x:59,y:52},{name:"India",x:68,y:42},{name:"Bangladesh",x:71.4,y:40.1},{name:"Pakistan",x:66,y:41},{name:"Singapore",x:72,y:57},{name:"Malaysia",x:73,y:56},{name:"Thailand",x:72,y:49},{name:"Indonesia",x:76,y:60},{name:"Philippines",x:78,y:49},{name:"Vietnam",x:74,y:49},{name:"Japan",x:82,y:35},{name:"South Korea",x:80,y:35},{name:"China",x:74,y:36},{name:"Taiwan",x:78,y:41},{name:"Australia",x:82,y:70},{name:"New Zealand",x:91,y:78}
+  {name:"United Arab Emirates",x:63,y:38},{name:"Saudi Arabia",x:61,y:40},{name:"Israel",x:59,y:38},{name:"Egypt",x:56,y:40},{name:"South Africa",x:56,y:67},{name:"Nigeria",x:53,y:47},{name:"Kenya",x:59,y:52},{name:"India",x:68,y:42},{name:"Bangladesh",x:71.4,y:46.5},{name:"Pakistan",x:66,y:41},{name:"Singapore",x:72,y:57},{name:"Malaysia",x:73,y:56},{name:"Thailand",x:72,y:49},{name:"Indonesia",x:76,y:60},{name:"Philippines",x:78,y:49},{name:"Vietnam",x:74,y:49},{name:"Japan",x:82,y:35},{name:"South Korea",x:80,y:35},{name:"China",x:74,y:36},{name:"Taiwan",x:78,y:41},{name:"Australia",x:82,y:70},{name:"New Zealand",x:91,y:78}
 ];
-const origin = countries.find(c => c.name === "Bangladesh")!;
-const css = ".map-block-live{margin-bottom:92px}.map-header-live{display:flex;justify-content:space-between;align-items:end;gap:20px}.map-label-live{color:#a3ff12;text-transform:uppercase;font-size:13px;font-weight:800;letter-spacing:.2em}.map-intro-live{margin:9px 0 0;color:#a4ada1;font-size:14px}.map-caption-live,.country-card-live{border:1px solid rgba(163,255,18,.35);border-radius:999px;background:#080c06;color:#d5e5c8}.map-caption-live{padding:9px 12px;font-size:11px;white-space:nowrap}.live-dot{display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#a3ff12;box-shadow:0 0 12px #a3ff12;animation:livePulse 1.6s infinite}.world-map-live{position:relative;width:min(1300px,100%);aspect-ratio:2/1;margin:20px auto 0;overflow:hidden;border:0;border-radius:0;background:#030503;cursor:crosshair;box-shadow:0 0 45px #5bff0012,inset 0 0 50px #000}.coverage-art-live{position:absolute;inset:0;pointer-events:none;overflow:hidden}.coverage-art-live img{width:100%;height:100%;object-fit:cover;filter:hue-rotate(238deg) saturate(1.35) brightness(.88);opacity:.95}.world-map-live:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#030503 0%,#030503 6%,transparent 14%),linear-gradient(90deg,#03050355,transparent 22%,transparent 80%,#03050333)}.map-routes-live{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}.map-routes-live path{fill:none;stroke:#a3ff12;stroke-linecap:round}.route-selected-live{stroke:#d5ff9a;stroke-width:2.3;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 4px #a3ff12);animation:routeDraw .38s cubic-bezier(.16,.75,.3,1) forwards,routeFlow .48s linear .38s infinite}.map-pin-live{position:absolute;z-index:3;width:18px;height:18px;padding:0;display:grid;place-items:center;transform:translate(-50%,-50%);border:0;background:transparent;cursor:pointer}.map-pin-live span{width:5px;height:5px;border:1px solid #e4ffc2;border-radius:50%;background:#a3ff12;box-shadow:0 0 8px 2px #a3ff1280;transition:transform .2s}.map-pin-live:hover span,.map-pin-live:focus-visible span,.map-pin-live.is-active span{transform:scale(2);box-shadow:0 0 0 5px #a3ff1230,0 0 14px 5px #a3ff12}.map-pin-live.is-active:after{content:'';position:absolute;inset:0;border:1px solid #c8ff83;border-radius:50%;animation:pinRipple 1.6s ease-out infinite}.map-pin-live.is-origin span{width:9px;height:9px;background:#eaffc8}.map-country-card-live{position:absolute;z-index:4;right:18px;bottom:16px;display:flex;flex-direction:column;gap:5px;padding:12px 16px;border:1px solid #a3ff1270;border-radius:13px;background:#050905e8;backdrop-filter:blur(8px);box-shadow:0 0 24px #a3ff121c}.map-country-card-live span{color:#b5c3a9;font-size:9px;letter-spacing:.12em}.map-country-card-live strong{color:#b8ff50;font-size:16px;text-shadow:0 0 14px #a3ff12}.map-country-card-live small{color:#a4ada1;font-size:10px}.origin-label-live{position:absolute;z-index:4;left:71%;top:43%;padding:5px 8px;border-radius:7px;background:#050905df;color:#d5ff9a;font-size:10px;pointer-events:none}.map-hint-live{position:absolute;z-index:4;left:16px;bottom:16px;color:#d5e5c8;font-size:10px}.coverage-legend-live{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 20px;margin:12px auto 0;color:#c4d0bc;font-size:10px}.coverage-legend-live span{display:flex;align-items:center;gap:7px}.coverage-legend-live i{width:10px;height:10px;border-radius:3px;background:#a3ff12}.coverage-legend-live .other-land{background:#454b45}.coverage-legend-live .route-key{height:3px;border-radius:4px;box-shadow:0 0 7px #a3ff12}.country-search-live{display:flex;align-items:center;gap:9px;margin-top:18px;padding:10px 13px;border:1px solid #ffffff20;border-radius:11px;background:#090c08}.country-search-live input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:white;font:inherit}.country-search-live kbd{color:#a3ff12;font-size:10px}.route-controls-live{display:flex;flex-wrap:wrap;gap:7px;max-height:145px;overflow:auto;padding:12px 2px}.route-button-live{padding:7px 10px;border:1px solid #a3ff1230;border-radius:999px;background:#090c08;color:#d5e5c8;font-size:10px;cursor:pointer;transition:all .2s}.route-button-live:hover,.route-button-live.is-active{border-color:#a3ff12;background:#a3ff1218;color:#c8ff83;box-shadow:0 0 12px #a3ff1215}.route-summary-live{text-align:center;color:#a4ada1;font-size:12px}.route-summary-live strong{color:#d5ff9a}.map-stats-live{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}.map-stats-live>div{padding:16px 12px;border:1px solid #a3ff1220;border-radius:13px;text-align:center;background:#ffffff08}.map-stats-live strong{display:block;color:#a3ff12;font-size:17px}.map-stats-live span{color:#a4ada1;font-size:10px;text-transform:uppercase}@keyframes routeDraw{to{stroke-dashoffset:0}}@keyframes routeFlow{to{stroke-dashoffset:-1}}@keyframes ambientDrift{to{stroke-dashoffset:-180}}@keyframes pinRipple{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.3);opacity:0}}@keyframes livePulse{50%{opacity:.35;box-shadow:0 0 4px #a3ff12}}@media(max-width:650px){.map-header-live{align-items:flex-start}.map-caption-live{display:none}.world-map-live{aspect-ratio:1.35/1}.map-stats-live{grid-template-columns:repeat(2,1fr)}.route-controls-live{max-height:185px}.map-country-card-live{right:8px;bottom:8px;padding:8px 10px}.origin-label-live{font-size:8px}.map-hint-live{font-size:8px;bottom:12px;left:9px}}@media(prefers-reduced-motion:reduce){.map-block-live *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}";
-function routePath(destination: Country, from: Country = origin) { const x1=from.x*10,y1=from.y*5,x2=destination.x*10,y2=destination.y*5; const cy=Math.max(18,Math.min(y1,y2)-Math.max(28,Math.abs(x1-x2)*.12)); return "M "+x1+" "+y1+" Q "+((x1+x2)/2)+" "+cy+" "+x2+" "+y2; }
-function distance(a: Country,b: Country){const scale=Math.cos((((a.y+b.y)/2)/100)*Math.PI);return Math.hypot((a.x-b.x)*scale,a.y-b.y)}
-export function WhyMe(){
- const [active,setActive]=useState("United States"),[query,setQuery]=useState("");
- const interactionAt=useRef(0);
- const [showAllCountries,setShowAllCountries]=useState(false);
- const chooseCountry=(name:string)=>{interactionAt.current=Date.now();setActive(name)};
- const selected=countries.find(c=>c.name===active)??countries[0];
- const filtered=useMemo(()=>countries.filter(c=>c.name.toLowerCase().includes(query.trim().toLowerCase())),[query]);
- useEffect(()=>{const destinations=countries.filter(c=>c.name!=="Bangladesh");let previous="";const timer=window.setInterval(()=>{const choices=destinations.filter(c=>c.name!==previous);const next=choices[Math.floor(Math.random()*choices.length)];previous=next.name;if(Date.now()-interactionAt.current>=5000)setActive(next.name)},900);return()=>window.clearInterval(timer)},[]);
- function selectNearest(e:React.MouseEvent<HTMLDivElement>){const r=e.currentTarget.getBoundingClientRect();const p={name:"Map selection",x:(e.clientX-r.left)/r.width*100,y:(e.clientY-r.top)/r.height*100};const nearest=countries.reduce((a,b)=>distance(p,b)<distance(p,a)?b:a);chooseCountry(nearest.name)}
- return <section className="section" id="why-me"><style jsx global>{css}</style><div className="container"><div className="map-block-live"><div className="map-header-live"><div><span className="map-label-live">Global route explorer</span><p className="map-intro-live">Watch live routes move between client countries. Click or search to preview a route from Bangladesh.</p></div><span className="map-caption-live"><i className="live-dot"/> Interactive · 50+ countries</span></div>
- <div className="world-map-live" onClick={selectNearest} role="group" aria-label="Interactive world map. Click a country or map location to highlight its route from Bangladesh."><div className="coverage-art-live"><Image src="/assets/why-me/global-network-map-v3.png" alt="World map showing countries served in gray" fill sizes="(max-width: 1600px) 100vw, 1300px" priority/></div><svg className="map-routes-live" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true"><path className="route-selected-live" d={routePath(selected)} pathLength={1} key={active}/><circle cx={origin.x*10} cy={origin.y*5} r="16" fill="none" stroke="#a3ff12" strokeWidth="2" className="map-origin-halo-live"/><circle cx={origin.x*10} cy={origin.y*5} r="5" fill="#eaffc8" filter="drop-shadow(0 0 7px #a3ff12)"/></svg>
- {countries.map(c=><button key={c.name} className={"map-pin-live"+(active===c.name?" is-active":"")+(c.name==="Bangladesh"?" is-origin":"")} style={{left:c.x+"%",top:c.y+"%"}} type="button" title={c.name} aria-label={c.name+(c.name==="Bangladesh"?", route origin":", select destination")} aria-pressed={active===c.name} onClick={e=>{e.stopPropagation();chooseCountry(c.name)}}><span/></button>)}<span className="destination-label-live" key={active} style={{position:"absolute",zIndex:4,left:selected.x+"%",top:(selected.y+1)+"%",transform:"translateX(-50%)",padding:"4px 7px",border:"1px solid #a3ff1280",borderRadius:6,background:"#030802e8",color:"#e7ffd1",fontSize:10,fontWeight:800,whiteSpace:"nowrap",pointerEvents:"none",textShadow:"0 0 10px #a3ff12",boxShadow:"0 0 16px #68ff0070"}}>{active}</span><span className="origin-label-live">Bangladesh · origin</span><div className="map-country-card-live" aria-live="polite"><span>SELECTED DESTINATION</span><strong>{active}</strong><small>Live destination · route from Bangladesh</small></div><span className="map-hint-live">Click a map location · choose any country below</span></div>
- <div className="coverage-legend-live"><span><i/>Clients served</span><span><i className="other-land"/>Other countries</span><span><i className="route-key"/>Animated route</span></div><label className="country-search-live"><span aria-hidden="true">⌕</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search all client countries" aria-label="Search countries"/><kbd>{filtered.length} countries</kbd></label><div className={"route-controls-live"+(showAllCountries||query?" is-expanded":"")} aria-label="Select country route">{filtered.slice(0,showAllCountries||query?filtered.length:12).map(c=><button type="button" key={c.name} aria-pressed={active===c.name} className={"route-button-live"+(active===c.name?" is-active":"")} onClick={()=>chooseCountry(c.name)}>{c.name}</button>)}{filtered.length===0&&<span>No country found.</span>}</div>{filtered.length>12&&<button className="route-more-live" type="button" aria-expanded={showAllCountries} onClick={()=>setShowAllCountries(value=>!value)}>{showAllCountries?"Show fewer countries":`See all ${filtered.length} countries`}<span aria-hidden="true">↓</span></button>}<p className="route-summary-live" aria-live="polite">Route preview: <strong>Bangladesh</strong> <span aria-hidden="true">→</span> <strong>{active}</strong><i className="live-dot"/></p><div className="map-stats-live"><div><strong>50+</strong><span>Countries served</span></div><div><strong>Worldwide</strong><span>Remote collaboration</span></div><div><strong>Daily / weekly</strong><span>Project meetings</span></div><div><strong>24/7</strong><span>Availability</span></div></div></div>
- <SectionHeading kicker="Built for serious delivery" title="Why work with me?" description="A complete product team, transparent process, and long-term accountability from kickoff to scale."/><div className="status-strip"><span><i/>Delivery system online</span><strong>8 operating guarantees</strong><em>8 / 8</em></div><div className="proof-grid">{proofPoints.map(([title,description],i)=><article className="proof-card" key={title}><span>{String(i+1).padStart(2,"0")}</span><h3>{title}</h3><p>{description}</p></article>)}</div><div className="milestones"><span>01 Strategy & UI</span><span>02 Design implementation</span><span>03 Backend, APIs & DevOps</span><span>04 Testing & deployment</span></div></div></section>;
+
+const clients = countries.filter((country) => country.name !== "Bangladesh");
+const origin = countries.find((country) => country.name === "Bangladesh")!;
+
+function routePath(from: Country, to: Country) {
+  const x1 = from.x * 10, y1 = from.y * 5, x2 = to.x * 10, y2 = to.y * 5;
+  const controlY = Math.max(15, Math.min(y1, y2) - Math.max(25, Math.abs(x1 - x2) * 0.13));
+  return `M ${x1} ${y1} Q ${(x1 + x2) / 2} ${controlY} ${x2} ${y2}`;
 }
+
+
+
+export function WhyMe() {
+  const [active, setActive] = useState("United States");
+  const [query, setQuery] = useState("");
+  const [routes, setRoutes] = useState<Route[]>([]);
+  const [arrival, setArrival] = useState<Country>(countries[0]);
+  const [showAllCountries, setShowAllCountries] = useState(false);
+  const selected = countries.find((country) => country.name === active) ?? countries[0];
+  const filtered = useMemo(() => countries.filter((country) => country.name.toLowerCase().includes(query.trim().toLowerCase())), [query]);
+
+  useEffect(() => {
+    let id = 0;
+    let arrivalTimer: number | undefined;
+    const refreshRoutes = () => {
+      const next = Array.from({ length: 3 }, () => ({
+        id: ++id,
+        from: origin,
+        to: clients[Math.floor(Math.random() * clients.length)],
+      }));
+      setRoutes(next);
+      window.clearTimeout(arrivalTimer);
+      arrivalTimer = window.setTimeout(() => setArrival(next[0].to), 720);
+    };
+    refreshRoutes();
+    const timer = window.setInterval(refreshRoutes, 1250);
+    return () => { window.clearInterval(timer); window.clearTimeout(arrivalTimer); };
+  }, []);
+
+  function selectNearest(event: React.MouseEvent<HTMLDivElement>) {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const point = { name: "Map selection", x: ((event.clientX - bounds.left) / bounds.width) * 100, y: ((event.clientY - bounds.top) / bounds.height) * 100 };
+    const nearest = countries.reduce((best, country) => Math.hypot(point.x - country.x, point.y - country.y) < Math.hypot(point.x - best.x, point.y - best.y) ? country : best);
+    setActive(nearest.name);
+  }
+
+  return (
+    <section className="section" id="why-me">
+      
+      <div className="container">
+        <div className="map-block-live">
+          <div className="map-header-live">
+            <div><span className="map-label-live">Global route explorer</span><p className="map-intro-live">Watch routes race between client countries. Choose any country or tap the map to explore.</p></div>
+            <span className="map-caption-live"><i className="live-dot" /> Live · 56 countries</span>
+          </div>
+          <div className="world-map-live" onClick={selectNearest} role="group" aria-label="Interactive world map with fast, randomly moving client routes.">
+            <div className="coverage-art-live"><Image src="/assets/why-me/global-network-map-v3.png" alt="World map with green illuminated client regions" fill sizes="(max-width: 1600px) 100vw, 1300px" priority /></div>
+            <svg className="map-routes-live" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+              {routes.map((route) => <g key={route.id}><path className="route-halo-live" d={routePath(route.from, route.to)} pathLength={1} /><path className="route-run-live" d={routePath(route.from, route.to)} pathLength={1} /></g>)}
+              <path className="route-run-live" d={routePath(origin, selected)} pathLength={1} key={`selected-${active}`} />
+              <circle cx={origin.x * 10} cy={origin.y * 5} r="16" className="map-origin-halo-live" />
+              <circle cx={origin.x * 10} cy={origin.y * 5} r="5" className="map-origin-live" />
+            </svg>
+            {countries.map((country) => <button key={country.name} className={`map-pin-live${active === country.name ? " is-active" : ""}${country.name === "Bangladesh" ? " is-origin" : ""}`} style={{ left: `${country.x}%`, top: `${country.y}%` }} type="button" title={country.name} aria-label={`${country.name}${country.name === "Bangladesh" ? ", route origin" : ", select destination"}`} aria-pressed={active === country.name} onClick={(event) => { event.stopPropagation(); setActive(country.name); }}><span /></button>)}
+            {arrival && <span className="destination-label-live" key={arrival.name} style={{ left: `${arrival.x}%`, top: `calc(${arrival.y}% + 10px)` }}>{arrival.name}</span>}
+            <span className="origin-label-live">Bangladesh · origin</span>
+            <div className="map-country-card-live" aria-live="polite"><span>SELECTED DESTINATION</span><strong>{active}</strong><small>Route from Bangladesh</small></div>
+            <span className="map-hint-live">Tap the map · routes keep moving</span>
+          </div>
+          <div className="coverage-legend-live"><span><i />Client regions</span><span><i className="other-land" />Other land</span><span><i className="route-key" />Live route</span></div>
+          <label className="country-search-live"><span aria-hidden="true">⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search all client countries" aria-label="Search countries" /><kbd>{filtered.length} countries</kbd></label>
+          <div className={`route-controls-live${showAllCountries || query ? " is-expanded" : ""}`} aria-label="Select a destination country">{filtered.slice(0, showAllCountries || query ? filtered.length : 12).map((country) => <button type="button" key={country.name} aria-pressed={active === country.name} className={`route-button-live${active === country.name ? " is-active" : ""}${arrival.name === country.name ? " is-arriving" : ""}`} onClick={() => setActive(country.name)}>{country.name}</button>)}{filtered.length === 0 && <span>No country found.</span>}</div>
+          {filtered.length > 12 && <button className="route-more-live" type="button" aria-expanded={showAllCountries} onClick={() => setShowAllCountries((shown) => !shown)}>{showAllCountries ? "Show fewer countries" : `See all ${filtered.length} countries`}<span aria-hidden="true">↓</span></button>}
+          <p className="route-summary-live" aria-live="polite">Route preview: <strong>Bangladesh</strong> <span aria-hidden="true">→</span> <strong>{active}</strong><i className="live-dot" /></p>
+          <div className="map-stats-live"><div><strong>50+</strong><span>Countries served</span></div><div><strong>Worldwide</strong><span>Remote collaboration</span></div><div><strong>Daily / weekly</strong><span>Project meetings</span></div><div><strong>24/7</strong><span>Availability</span></div></div>
+        </div>
+        <SectionHeading kicker="Built for serious delivery" title="Why work with me?" description="A complete product team, transparent process, and long-term accountability from kickoff to scale." />
+        <div className="status-strip"><span><i />Delivery system online</span><strong>8 operating guarantees</strong><em>8 / 8</em></div>
+        <div className="proof-grid">{proofPoints.map(([title, description], index) => <article className="proof-card motion-card motion-surface" key={title}><span>{String(index + 1).padStart(2, "0")}</span><h3><HoverLetters text={title} /></h3><p>{description}</p></article>)}</div>
+        <div className="milestones"><span>01 Strategy & UI</span><span>02 Design implementation</span><span>03 Backend, APIs & DevOps</span><span>04 Testing & deployment</span></div>
+      </div>
+    </section>
+  );
+}
+

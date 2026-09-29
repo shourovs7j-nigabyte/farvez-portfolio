@@ -148,11 +148,11 @@ export function HeroCode3D() {
     };
     const tick = (now: number) => {
       if (!running) return;
-      drawScene(ctx, width, height, now * .00042 - .35 + pointer.current.x * .25, -.08 + pointer.current.y * .18, Math.sin(now * .0011) * 4);
+      drawScene(ctx, width, height, now * (motion.matches ? .00027 : .00065) - .35 + pointer.current.x * .25, -.08 + pointer.current.y * .18, Math.sin(now * .0011) * 4);
       frame = window.requestAnimationFrame(tick);
     };
     const sync = () => {
-      const shouldRun = !motion.matches && inView && document.visibilityState === "visible";
+      const shouldRun = inView && document.visibilityState === "visible";
       if (shouldRun && !running) { running = true; frame = window.requestAnimationFrame(tick); }
       if (!shouldRun && running) { running = false; window.cancelAnimationFrame(frame); }
       if (!shouldRun) drawScene(ctx, width, height, -.35, -.08, 0);
