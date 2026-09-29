@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { fiverrProfile } from "@/data/content";
 
 const title = "Technology that works. Experiences people remember.";
@@ -50,11 +50,36 @@ function resetLogo(event: PointerEvent<HTMLDivElement>) {
 }
 
 const stats = [
-  ["1000+", "5-Star Reviews"],
-  ["49%", "World Domination"],
-  ["6+", "Years Experience"],
-  ["500+", "Mobile Apps"],
+  { value: 1000, suffix: "+", label: "5-Star Reviews" },
+  { value: 49, suffix: "%", label: "World Domination" },
+  { value: 6, suffix: "+", label: "Years Experience" },
+  { value: 500, suffix: "+", label: "Mobile Apps" },
 ];
+
+function AnimatedStat({ value, suffix, label }: (typeof stats)[number]) {
+  const element = useRef<HTMLElement>(null);
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    const node = element.current;
+    if (!node) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setCount(value); return; }
+    let frame = 0;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      const start = performance.now();
+      const tick = (now: number) => {
+        const progress = Math.min((now - start) / 1800, 1);
+        setCount(Math.round(value * (1 - Math.pow(1 - progress, 3))));
+        if (progress < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    }, { threshold: 0.35 });
+    observer.observe(node);
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+  }, [value]);
+  return <div className="stat"><strong ref={element} aria-label={value + suffix + " " + label}><span aria-hidden="true">{count}{suffix}</span></strong><span>{label}</span></div>;
+}
 
 export function Hero() {
   return (
@@ -67,13 +92,13 @@ export function Hero() {
             <a className="button button-primary" href={fiverrProfile} target="_blank" rel="noopener noreferrer">View Fiverr Profile <span aria-hidden="true">↗</span></a>
             <a className="button button-outline" href="#client-work">See My Work <span aria-hidden="true">↓</span></a>
           </div>
-          <div className="rating-line"><span className="rating-stars" aria-label="5 out of 5 stars">★★★★★</span><span>5.0 <i /> 1000+ reviews <i /> Top Rated Agency</span></div>
+          <div className="rating-line"><span className="rating-stars" aria-label="5 out of 5 stars">{Array.from({ length: 5 }, (_, index) => <span aria-hidden="true" key={index}>★</span>)}</span><span>5.0 <i /> 1000+ reviews <i /> Top Rated Agency</span></div>
         </div>
         <aside className="profile-panel" aria-label="Profile summary">
           <div className="portrait-stage hero-3d-stage" onPointerMove={tiltLogo} onPointerLeave={resetLogo}>
-            <Image src="/hero-code-glass.svg" alt="Farvez logo: two interlocked neon glass triangle frames pointing left and right" width={560} height={600} priority className="profile-photo hero-code-logo" />
+            <div className="hero-logo-spin"><Image src="/hero-code-glass.svg" alt="Farvez neon glass code mark with separate left and right angles and a slash" width={560} height={600} priority className="profile-photo hero-code-logo" /></div>
           </div>
-          <div className="stat-grid">{stats.map(([number, label]) => <div className="stat" key={label}><strong>{number}</strong><span>{label}</span></div>)}</div>
+          <div className="stat-grid">{stats.map((stat) => <AnimatedStat key={stat.label} {...stat} />)}</div>
         </aside>
       </div>
     </section>
