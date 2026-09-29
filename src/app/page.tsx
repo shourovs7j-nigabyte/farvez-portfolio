@@ -5,11 +5,12 @@ import { ClientWork } from "@/components/ClientWork";
 import { LiveProjects } from "@/components/LiveProjects";
 import { ProjectFollow } from "@/components/ProjectFollow";
 import { ScrollReveals } from "@/components/ScrollReveals";
+import { MotionInteractions } from "@/components/MotionInteractions";
 import { WhyMe } from "@/components/WhyMe";
 import { TechStack } from "@/components/TechStack";
 import { Reviews } from "@/components/Reviews";
 import { Footer } from "@/components/Footer";
 
 export default function HomePage() {
-  return <><Header /><ScrollReveals /><main><Hero /><Services /><ClientWork /><LiveProjects /><ProjectFollow /><WhyMe /><TechStack /><Reviews /></main><Footer /></>;
+  return <><Header /><ScrollReveals /><MotionInteractions /><main><Hero /><Services /><ClientWork /><LiveProjects /><ProjectFollow /><WhyMe /><TechStack /><Reviews /></main><Footer /></>;
 }
