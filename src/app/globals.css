@@ -196,3 +196,29 @@ img { display:block; max-width:100% }
 /* Keep the small navbar portrait still while the hero retains its 3D effect. */
 .home-pill,.home-pill:hover,.home-pill:focus-visible{transform:none!important;filter:none!important}
 .nav-home-logo{animation:none!important;transform:none!important;will-change:auto!important}
+
+
+/* Neon code mark, visible counters, and star motion. */
+.hero-3d-stage{transform:perspective(1050px) rotateX(var(--hero-tilt-x,0deg)) rotateY(var(--hero-tilt-y,0deg));transition:transform .28s ease-out}
+.hero-3d-stage .hero-code-logo{transform:none;transition:none;will-change:auto;filter:drop-shadow(0 0 18px rgba(163,255,18,.35))}
+.hero-logo-spin{transform-style:preserve-3d;transform-origin:center;animation:hero-code-turn 14s linear infinite;will-change:transform}
+@keyframes hero-code-turn{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
+.stat strong span{display:inline;margin:0;color:inherit;font:inherit}
+.rating-stars{display:inline-flex;gap:.06em;letter-spacing:0}
+.rating-stars span{display:inline-block;transform-origin:center 70%;animation:rating-star-pop 4.5s ease-in-out infinite}
+.rating-stars span:nth-child(2){animation-delay:.17s}.rating-stars span:nth-child(3){animation-delay:.34s}.rating-stars span:nth-child(4){animation-delay:.51s}.rating-stars span:nth-child(5){animation-delay:.68s}
+@keyframes rating-star-pop{0%,19%,100%{transform:scale(1);filter:drop-shadow(0 0 0 transparent)}9%{transform:translateY(-4px) scale(1.3);filter:drop-shadow(0 0 9px #a3ff12)}}
+/* Metallic handset details with clear, uncovered screenshots. */
+#live-projects .app-visual{min-height:382px;padding:20px 18px 0;background:radial-gradient(ellipse at 50% 48%,rgba(100,202,22,.16),transparent 68%)}
+#live-projects .phone{width:172px;height:356px;aspect-ratio:71.5/149.6;padding:5px;overflow:visible;border:1px solid rgba(232,239,236,.5);border-radius:38px;background:linear-gradient(100deg,#c5d1cd 0%,#58675f 7%,#18231e 16%,#080e0b 47%,#32453b 84%,#bccac2 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,.54),inset 0 -2px 3px #000,0 0 0 2px #0a100c,0 22px 38px #0009,0 0 24px rgba(163,255,18,.14)}
+#live-projects .phone::before,#live-projects .phone::after{content:none}
+#live-projects .phone-screen{border:2px solid #050806;border-radius:32px;background:#050705;overflow:hidden}
+#live-projects .phone-screen>img{object-fit:cover;object-position:center top;filter:none}
+#live-projects .phone-side-button{position:absolute;z-index:1;left:-4px;width:3px;border-radius:3px 0 0 3px;background:linear-gradient(180deg,#8a9990,#1b2a21 24%,#0a120c 78%,#75877c);box-shadow:inset 1px 0 rgba(255,255,255,.24)}
+#live-projects .phone-action-button{top:64px;height:25px}#live-projects .phone-volume-up{top:110px;height:34px}#live-projects .phone-volume-down{top:151px;height:34px}
+#live-projects .phone-notch{z-index:2;top:9px;height:15px;width:31%;border:1px solid #17251c;border-radius:999px;background:#030604;box-shadow:inset -4px 0 8px #18271b,0 2px 5px #0008}
+#live-projects .phone-bar{z-index:2;bottom:8px;width:35%;height:4px;background:rgba(245,249,246,.88);box-shadow:0 0 3px #0008}
+@media(max-width:1240px){#live-projects .app-visual{min-height:345px}#live-projects .phone{width:155px;height:320px}}
+@media(max-width:650px){#live-projects .app-visual{min-height:250px;padding:13px 5px 0}#live-projects .phone{width:112px;height:232px;padding:3px;border-radius:27px}#live-projects .phone-screen{border-width:1px;border-radius:23px}#live-projects .phone-notch{top:6px;height:9px}#live-projects .phone-side-button{width:2px;left:-3px}#live-projects .phone-action-button{top:43px;height:18px}#live-projects .phone-volume-up{top:72px;height:22px}#live-projects .phone-volume-down{top:99px;height:22px}}
+@media(max-width:420px){#live-projects .app-grid{grid-template-columns:1fr}#live-projects .app-visual{min-height:320px}#live-projects .phone{width:144px;height:300px}}
+@media(prefers-reduced-motion:reduce){.hero-logo-spin,.rating-stars span{animation:none!important}.hero-3d-stage{transform:none!important;transition:none!important}}
