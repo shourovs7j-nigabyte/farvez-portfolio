@@ -191,3 +191,8 @@ img { display:block; max-width:100% }
 .hero-3d-stage{perspective:950px;transform-style:preserve-3d}
 .hero-3d-stage .hero-code-logo{transform:rotateX(var(--hero-tilt-x,0deg)) rotateY(var(--hero-tilt-y,0deg));transform-style:preserve-3d;transition:transform .32s ease-out;will-change:transform}
 @media(prefers-reduced-motion:reduce){.hero-3d-stage .hero-code-logo{transform:none;transition:none;will-change:auto}}
+
+
+/* Keep the small navbar portrait still while the hero retains its 3D effect. */
+.home-pill,.home-pill:hover,.home-pill:focus-visible{transform:none!important;filter:none!important}
+.nav-home-logo{animation:none!important;transform:none!important;will-change:auto!important}
