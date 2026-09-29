@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 600" role="img" aria-labelledby="title desc">
+  <title id="title">Farvez neon glass code logo</title>
+  <desc id="desc">Two opposing rounded code chevrons and two sparkles, rendered as luminous green glass.</desc>
+  <defs>
+    <linearGradient id="glass" x1=".05" y1="0" x2=".95" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#254e3d"/>
+      <stop offset=".18" stop-color="#72c98f"/>
+      <stop offset=".38" stop-color="#d4ffb0"/>
+      <stop offset=".58" stop-color="#789981"/>
+      <stop offset=".78" stop-color="#a8ee4b"/>
+      <stop offset="1" stop-color="#416a36"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e2ffd1"/>
+      <stop offset=".32" stop-color="#a9ff54"/>
+      <stop offset=".72" stop-color="#6aff12"/>
+      <stop offset="1" stop-color="#cbffa2"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#edffdc"/>
+      <stop offset=".55" stop-color="#aaff35"/>
+      <stop offset="1" stop-color="#3edbb6"/>
+    </linearGradient>
+    <filter id="glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="softGlow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <path id="right" d="M 286 154 L 424 292 L 347 369"/>
+    <path id="left" d="M 220 337 L 128 429 L 281 548"/>
+    <path id="sparkLarge" d="M 137 61 C 148 116 158 127 213 138 C 158 149 148 160 137 215 C 126 160 116 149 61 138 C 116 127 126 116 137 61 Z"/>
+    <path id="sparkSmall" d="M 230 17 C 236 47 242 53 272 59 C 242 65 236 71 230 101 C 224 71 218 65 188 59 C 218 53 224 47 230 17 Z"/>
+  </defs>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#83ff18" stroke-width="94" opacity=".64" filter="url(#glow)"><use href="#right"/><use href="#left"/></g>
+    <g stroke="#21513a" stroke-width="88" opacity=".94"><use href="#right"/><use href="#left"/></g>
+    <g stroke="url(#rim)" stroke-width="82"><use href="#right"/><use href="#left"/></g>
+    <g stroke="url(#glass)" stroke-width="74" opacity=".94"><use href="#right"/><use href="#left"/></g>
+    <g stroke="#ffffff" stroke-width="5" opacity=".45" filter="url(#softGlow)"><use href="#right"/><use href="#left"/></g>
+    <path d="M 273 144 L 389 260 M 179 344 L 119 404" stroke="#f4ffe6" stroke-width="4" opacity=".78"/>
+    <path d="M 365 351 L 350 365 M 256 533 L 280 550" stroke="#d9ffad" stroke-width="3" opacity=".75"/>
+  </g>
+  <g fill="#a3ff12" opacity=".65" filter="url(#glow)"><use href="#sparkLarge"/><use href="#sparkSmall"/></g>
+  <g fill="url(#spark)" stroke="#d8ffc7" stroke-width="1.4" opacity=".92"><use href="#sparkLarge"/><use href="#sparkSmall"/></g>
+  <g fill="#eaffcd">
+    <circle cx="346" cy="226" r="3" opacity=".9"/>
+    <circle cx="358" cy="240" r="1.5" opacity=".8"/>
+    <circle cx="322" cy="476" r="2.4" opacity=".7"/>
+  </g>
+</svg>
