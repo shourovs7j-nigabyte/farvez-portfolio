@@ -57,7 +57,7 @@ export function Hero() {
         </div>
         <aside className="profile-panel" aria-label="Profile summary">
           <div className="portrait-stage">
-            <Image src="/farvez-profile-neon.webp" alt="Farvez Hossen portrait framed by a glowing green triangle" width={1231} height={1278} priority className="profile-photo" />
+            <Image src="/hero-code-glass.svg" alt="Farvez logo: opposing neon glass code chevrons with two sparkles" width={560} height={600} priority className="profile-photo hero-code-logo" />
           </div>
           <div className="stat-grid">{stats.map(([number, label]) => <div className="stat" key={label}><strong>{number}</strong><span>{label}</span></div>)}</div>
         </aside>
