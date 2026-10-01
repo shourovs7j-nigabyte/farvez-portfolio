@@ -12,6 +12,7 @@
 
 /* The dark pixels of the map blend into the page; the illuminated geography remains. */
 .map-title-live { margin:9px 0 0; color:#baff5a; font:800 clamp(30px,4vw,50px)/1.1 Orbitron,Manrope,sans-serif; letter-spacing:-.04em; }
+#why-me { scroll-margin-top:92px; }
 .map-intro-live { max-width:660px; line-height:1.55; }
 .world-map-live { isolation:auto; }
 .world-map-live::before,.world-map-live::after { display:none; }
