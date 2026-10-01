@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./refinements.css";
 import { SparkBackground } from "@/components/SparkBackground";
 
 export const metadata: Metadata = {
