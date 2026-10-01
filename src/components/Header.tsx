@@ -65,7 +65,7 @@ export function Header() {
     let hashTimer: number | undefined;
     if (hashTarget) {
       hashTimer = window.setTimeout(() => {
-        (hashTarget === "why-me" ? document.querySelector("#why-me .world-map-live") : document.getElementById(hashTarget))?.scrollIntoView({ block: "start", behavior: "auto" });
+        document.getElementById(hashTarget)?.scrollIntoView({ block: "start", behavior: "auto" });
         update();
       }, 150);
     }
@@ -90,7 +90,7 @@ export function Header() {
                 if (link.href === "#why-me") {
                   event.preventDefault();
                   history.replaceState(null, "", link.href);
-                  document.querySelector("#why-me .world-map-live")?.scrollIntoView({ block: "start", behavior: "smooth" });
+                  document.getElementById("why-me")?.scrollIntoView({ block: "start", behavior: "smooth" });
                 }
               }}
             >
