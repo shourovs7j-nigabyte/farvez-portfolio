@@ -10,7 +10,8 @@ import { WhyMe } from "@/components/WhyMe";
 import { TechStack } from "@/components/TechStack";
 import { Reviews } from "@/components/Reviews";
 import { Footer } from "@/components/Footer";
+import { EntrySplash } from "@/components/EntrySplash";
 
 export default function HomePage() {
-  return <><Header /><ScrollReveals /><MotionInteractions /><main><Hero /><Services /><ClientWork /><LiveProjects /><ProjectFollow /><WhyMe /><TechStack /><Reviews /></main><Footer /></>;
+  return <><EntrySplash /><Header /><ScrollReveals /><MotionInteractions /><main><Hero /><Services /><ClientWork /><LiveProjects /><ProjectFollow /><WhyMe /><TechStack /><Reviews /></main><Footer /></>;
 }
