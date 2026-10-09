@@ -10,6 +10,7 @@ export function EntrySplash() {
       setPhase("done");
       return;
     }
+    window.scrollTo({ top: 0, behavior: "instant" });
     document.body.classList.add("entry-locked");
     return () => document.body.classList.remove("entry-locked");
   }, []);
@@ -17,8 +18,10 @@ export function EntrySplash() {
   useEffect(() => {
     if (phase !== "firing") return;
     const timer = window.setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: "instant" });
       setPhase("done");
       document.body.classList.remove("entry-locked");
+      window.requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
     }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 120 : 1050);
     return () => window.clearTimeout(timer);
   }, [phase]);
