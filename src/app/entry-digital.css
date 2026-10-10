@@ -46,5 +46,23 @@
 @keyframes entry-digital-out { 0%,78%{opacity:0} 100%{opacity:1} }
 @media(max-width:620px) { .entry-digital-wordmark{font-size:clamp(21px,6vw,38px);letter-spacing:.02em}.entry-digital-overline{font-size:8px;letter-spacing:.2em} }
 @media(prefers-reduced-motion:reduce) { .entry-digital-scan,.entry-digital-particles i,.entry-digital-prompt{animation:none}.entry-digital.is-firing .entry-digital-button,.entry-digital.is-firing .entry-digital-wordmark,.entry-digital.is-firing .entry-digital-exit{animation-duration:.18s}.entry-digital.is-firing .entry-digital-burst,.entry-digital.is-firing .entry-digital-flash{display:none} }
-
 .entry-digital.is-firing { animation:none; }
+.entry-reactor-board { position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none; }
+.entry-digital .entry-digital-content { position:absolute; inset:0; display:block; min-height:0; padding:0; pointer-events:none; }
+.entry-digital .entry-digital-overline { position:absolute; top:7%; left:0; width:100%; margin:0; }
+.entry-reactor-button { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:min(22vw,39vh); min-width:160px; aspect-ratio:1; border:0; border-radius:50%; background:transparent; cursor:pointer; pointer-events:auto; }
+.entry-reactor-button:hover { filter:drop-shadow(0 0 25px #aaff74); }
+.entry-reactor-button:focus-visible { outline:3px solid #dbffb8; outline-offset:7px; }
+.entry-digital .entry-digital-wordmark { position:absolute; top:77%; left:0; width:100%; height:auto; margin:0; font-size:clamp(28px,4.4vw,66px); }
+.entry-digital .entry-digital-prompt { position:absolute; bottom:6%; left:0; width:100%; margin:0; }
+.entry-digital-grid,.entry-digital-scan,.entry-digital-particles { opacity:.16; }
+.entry-digital-burst,.entry-digital-flash { display:none; }
+.entry-reactor-signal { stroke-dasharray:1; stroke-dashoffset:1; opacity:0; }
+.entry-digital.is-firing .entry-reactor-signal { animation:entry-reactor-trace 3.4s cubic-bezier(.2,.72,.2,1) both; }
+.entry-digital.is-firing .entry-reactor-rim { transform-origin:50% 50%; animation:entry-reactor-charge 3.4s ease-in-out both; }
+.entry-digital.is-firing .entry-reactor-wave { transform-origin:50% 50%; animation:entry-reactor-wave 2s ease-out .1s both; }
+@keyframes entry-reactor-trace { 0%,7%{stroke-dashoffset:1;opacity:0} 12%{opacity:1} 75%{stroke-dashoffset:0;opacity:1} 100%{stroke-dashoffset:0;opacity:0} }
+@keyframes entry-reactor-charge { 0%{filter:brightness(.8)} 18%,52%{filter:brightness(1.55)} 100%{filter:brightness(1)} }
+@keyframes entry-reactor-wave { 0%{opacity:0;transform:scale(.35)} 17%{opacity:.8} 100%{opacity:0;transform:scale(1.45)} }
+@media(max-width:620px) { .entry-reactor-board{width:170%;max-width:none;left:-35%}.entry-reactor-button{width:42vw;min-width:145px}.entry-digital .entry-digital-wordmark{top:76%;font-size:clamp(24px,5vw,34px)} }
+@media(prefers-reduced-motion:reduce) { .entry-digital.is-firing .entry-reactor-signal{animation:none;opacity:1;stroke-dashoffset:0}.entry-digital.is-firing .entry-reactor-rim,.entry-digital.is-firing .entry-reactor-wave{animation:none} }
