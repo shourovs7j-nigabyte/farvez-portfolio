@@ -46,3 +46,5 @@
 @keyframes entry-digital-out { 0%,78%{opacity:0} 100%{opacity:1} }
 @media(max-width:620px) { .entry-digital-wordmark{font-size:clamp(21px,6vw,38px);letter-spacing:.02em}.entry-digital-overline{font-size:8px;letter-spacing:.2em} }
 @media(prefers-reduced-motion:reduce) { .entry-digital-scan,.entry-digital-particles i,.entry-digital-prompt{animation:none}.entry-digital.is-firing .entry-digital-button,.entry-digital.is-firing .entry-digital-wordmark,.entry-digital.is-firing .entry-digital-exit{animation-duration:.18s}.entry-digital.is-firing .entry-digital-burst,.entry-digital.is-firing .entry-digital-flash{display:none} }
+
+.entry-digital.is-firing { animation:none; }
