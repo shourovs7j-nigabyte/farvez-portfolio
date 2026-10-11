@@ -10,7 +10,7 @@ const links = [
   { href: "#client-work", label: "SaaS | Website" },
   { href: "#live-projects", label: "AI | Apps" },
   { href: "#home", label: "Home", home: true },
-  { href: "#project-follow", label: "Project Follow" },
+  { href: "#figma", label: "Figma" },
   { href: "#why-me", label: "Why Me?" },
   { href: "#reviews", label: "Reviews" },
 ];

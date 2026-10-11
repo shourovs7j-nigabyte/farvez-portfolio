@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { CursorTiltHeading } from "@/components/CursorTiltHeading";
 import { HeroCode3D } from "@/components/HeroCode3D";
-import { fiverrProfile } from "@/data/content";
+import { fiverrInbox, fiverrProfile } from "@/data/content";
 
 const stats = [
   { value: 1000, suffix: "+", label: "5-Star Reviews" },
@@ -24,17 +24,24 @@ function AnimatedStat({ value, suffix, label }: (typeof stats)[number]) {
       return;
     }
     let frame = 0;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      const start = performance.now();
-      const duration = 1800;
-      const tick = (now: number) => {
-        const progress = Math.min((now - start) / duration, 1);
-        setCount(Math.round(value * (1 - Math.pow(1 - progress, 3))));
-        if (progress < 1) frame = requestAnimationFrame(tick);
-      };
+    let visible = false;
+    let cycleStart = 0;
+    const tick = (now: number) => {
+      if (!visible) return;
+      const elapsed = (now - cycleStart) % 10000;
+      const progress = Math.min(elapsed / 2000, 1);
+      setCount(Math.round(value * (1 - Math.pow(1 - progress, 3))));
       frame = requestAnimationFrame(tick);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !visible) {
+        visible = true;
+        cycleStart = performance.now();
+        frame = requestAnimationFrame(tick);
+      } else if (!entry.isIntersecting && visible) {
+        visible = false;
+        cancelAnimationFrame(frame);
+      }
     }, { threshold: 0.35 });
     observer.observe(node);
     return () => { observer.disconnect(); cancelAnimationFrame(frame); };
@@ -53,7 +60,7 @@ export function Hero() {
           <p>I build fast, secure, and user-friendly Flutter apps, AI chatbots, React Native apps, and custom business websites, from elegant UI/UX design to full deployment.</p>
           <div className="hero-actions">
             <a className="button button-primary" href={fiverrProfile} target="_blank" rel="noopener noreferrer">View Fiverr Profile <span aria-hidden="true">↗</span></a>
-            <a className="button button-outline" href="#client-work">See My Work <span aria-hidden="true">↓</span></a>
+            <a className="button button-outline" href={fiverrInbox} target="_blank" rel="noopener noreferrer">Get a Quote <span aria-hidden="true">↗</span></a>
           </div>
           <div className="rating-line"><span className="rating-stars" aria-label="5 out of 5 stars">{Array.from({ length: 5 }, (_, index) => <span aria-hidden="true" key={index}>★</span>)}</span><span>5.0 <i /> 1000+ reviews <i /> Top Rated Agency</span></div>
         </div>

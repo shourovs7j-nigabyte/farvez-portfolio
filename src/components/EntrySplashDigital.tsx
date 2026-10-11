@@ -2,12 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const REVEAL_MS = 1550;
+const REVEAL_MS = 2550;
 
 export function EntrySplashDigital() {
   const [phase, setPhase] = useState<"ready" | "firing" | "done">("ready");
-  const leftVideoRef = useRef<HTMLVideoElement>(null);
-  const rightVideoRef = useRef<HTMLVideoElement>(null);
+  const topVideoRef = useRef<HTMLVideoElement>(null);
+  const bottomVideoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     if (window.location.hash && window.location.hash !== "#home") {
@@ -16,7 +16,7 @@ export function EntrySplashDigital() {
     }
     window.scrollTo({ top: 0, behavior: "instant" });
     document.body.classList.add("entry-locked");
-    const videos = [leftVideoRef.current, rightVideoRef.current];
+    const videos = [topVideoRef.current, bottomVideoRef.current];
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       videos.forEach((video) => {
         if (video) void video.play().catch(() => undefined);
@@ -40,15 +40,15 @@ export function EntrySplashDigital() {
 
   return (
     <div className={`entry-splash entry-film${phase === "firing" ? " is-firing" : ""}`} role="dialog" aria-modal="true" aria-label="Enter Farvez portfolio">
-      <div className="entry-film-panel entry-film-panel-left" aria-hidden="true">
-        <video ref={leftVideoRef} className="entry-film-video" src="/assets/splash-circuit-pexels-31710198.mp4" muted autoPlay loop playsInline preload="auto" />
+      <div className="entry-film-panel entry-film-panel-top" aria-hidden="true">
+        <video ref={topVideoRef} className="entry-film-video" src="/assets/splash-circuit-pexels-31710198.mp4" muted autoPlay loop playsInline preload="auto" />
         <div className="entry-film-shade" />
       </div>
-      <div className="entry-film-panel entry-film-panel-right" aria-hidden="true">
-        <video ref={rightVideoRef} className="entry-film-video" src="/assets/splash-circuit-pexels-31710198.mp4" muted autoPlay loop playsInline preload="auto" onLoadedData={() => {
-          const left = leftVideoRef.current;
-          const right = rightVideoRef.current;
-          if (left && right && Number.isFinite(left.currentTime)) right.currentTime = left.currentTime;
+      <div className="entry-film-panel entry-film-panel-bottom" aria-hidden="true">
+        <video ref={bottomVideoRef} className="entry-film-video" src="/assets/splash-circuit-pexels-31710198.mp4" muted autoPlay loop playsInline preload="auto" onLoadedData={() => {
+          const top = topVideoRef.current;
+          const bottom = bottomVideoRef.current;
+          if (top && bottom && Number.isFinite(top.currentTime)) bottom.currentTime = top.currentTime;
         }} />
         <div className="entry-film-shade" />
       </div>

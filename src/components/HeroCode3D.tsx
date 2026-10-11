@@ -67,8 +67,8 @@ function drawScene(ctx: CanvasRenderingContext2D, width: number, height: number,
     for (const point of points.slice(1)) ctx.lineTo(point.x, point.y);
     ctx.closePath();
     if (face.side) {
-      const green = Math.round(Math.max(91, Math.min(151, 125 + face.depth / 12)));
-      ctx.fillStyle = `rgb(60, ${green}, 27)`;
+      const blue = Math.round(Math.max(95, Math.min(171, 132 + face.depth / 9)));
+      ctx.fillStyle = `rgb(16, 68, ${blue})`;
       ctx.fill();
     } else {
       const bounds = points.reduce((result, point) => ({
@@ -76,14 +76,14 @@ function drawScene(ctx: CanvasRenderingContext2D, width: number, height: number,
         minY: Math.min(result.minY, point.y), maxY: Math.max(result.maxY, point.y),
       }), { minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity });
       const gradient = ctx.createLinearGradient(bounds.minX, bounds.minY, bounds.maxX + 1, bounds.maxY + 1);
-      gradient.addColorStop(0, "#edffd3");
-      gradient.addColorStop(.38, "#baff5a");
-      gradient.addColorStop(.76, "#81dc12");
-      gradient.addColorStop(1, "#ceff8c");
-      ctx.shadowColor = "#a3ff12";
-      ctx.shadowBlur = 28 * ratio;
+      gradient.addColorStop(0, "#ffffff");
+      gradient.addColorStop(.38, "#d4efff");
+      gradient.addColorStop(.76, "#78baff");
+      gradient.addColorStop(1, "#f1f9ff");
+      ctx.shadowColor = "#63b8ff";
+      ctx.shadowBlur = 30 * ratio;
       ctx.fillStyle = gradient;
-      ctx.strokeStyle = "#d7ffa2";
+      ctx.strokeStyle = "#f6fbff";
       ctx.lineWidth = Math.max(1.5, 2 * ratio);
       ctx.fill();
       ctx.stroke();
@@ -98,19 +98,19 @@ function drawScene(ctx: CanvasRenderingContext2D, width: number, height: number,
       const points = stroke.map(([x, y]) => project([x, y, visibleDepth]));
       const faceWidth = Math.max(2, 29 * ratio * Math.abs(Math.cos(angleY)));
       const glass = ctx.createLinearGradient(points[0].x, points[0].y, points[points.length - 1].x + 1, points[points.length - 1].y + 1);
-      glass.addColorStop(0, "#dcffaf");
-      glass.addColorStop(.45, "#afff45");
-      glass.addColorStop(1, "#77dc12");
+      glass.addColorStop(0, "#ffffff");
+      glass.addColorStop(.45, "#e8f6ff");
+      glass.addColorStop(1, "#7ec4ff");
       ctx.beginPath();
       ctx.moveTo(points[0].x, points[0].y);
       for (const point of points.slice(1)) ctx.lineTo(point.x, point.y);
       ctx.strokeStyle = glass;
       ctx.lineWidth = faceWidth;
-      ctx.shadowColor = "#a3ff12";
-      ctx.shadowBlur = 20 * ratio;
+      ctx.shadowColor = "#6cbaff";
+      ctx.shadowBlur = 26 * ratio;
       ctx.stroke();
       ctx.shadowBlur = 0;
-      ctx.strokeStyle = "rgba(255,255,235,.46)";
+      ctx.strokeStyle = "rgba(255,255,255,.65)";
       ctx.lineWidth = Math.max(1, faceWidth * .11);
       ctx.stroke();
     }
@@ -143,19 +143,19 @@ export function HeroCode3D() {
       element.width = Math.round(width * dpr);
       element.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      drawScene(ctx, width, height, -.35, -.08, 0);
+      drawScene(ctx, width, height, -.24, -.08, 0);
       setReady(true);
     };
     const tick = (now: number) => {
       if (!running) return;
-      drawScene(ctx, width, height, now * (motion.matches ? .00027 : .00065) - .35 + pointer.current.x * .25, -.08 + pointer.current.y * .18, Math.sin(now * .0011) * 4);
+      drawScene(ctx, width, height, now * (motion.matches ? .00018 : .0004) - .24 + pointer.current.x * .3, -.08 + pointer.current.y * .18, Math.sin(now * .0009) * 9);
       frame = window.requestAnimationFrame(tick);
     };
     const sync = () => {
       const shouldRun = inView && document.visibilityState === "visible";
       if (shouldRun && !running) { running = true; frame = window.requestAnimationFrame(tick); }
       if (!shouldRun && running) { running = false; window.cancelAnimationFrame(frame); }
-      if (!shouldRun) drawScene(ctx, width, height, -.35, -.08, 0);
+      if (!shouldRun) drawScene(ctx, width, height, -.24, -.08, 0);
     };
     const observer = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; sync(); }, { threshold: .05 });
     const ro = new ResizeObserver(resize);
@@ -184,7 +184,7 @@ export function HeroCode3D() {
     };
   }
 
-  return <div ref={scene} className="hero-code-scene" role="img" aria-label="Rotating three-dimensional neon glass code symbol" onPointerMove={followPointer} onPointerLeave={() => { pointer.current = { x: 0, y: 0 }; }}>
+  return <div ref={scene} className="hero-code-scene" role="img" aria-label="Floating three-dimensional white and blue code logo" onPointerMove={followPointer} onPointerLeave={() => { pointer.current = { x: 0, y: 0 }; }}>
     <canvas ref={canvas} className={`hero-code-canvas${ready ? " is-ready" : ""}`} aria-hidden="true" />
     <Image src="/hero-code-glass.svg" alt="" width={560} height={600} priority className="profile-photo hero-code-fallback" aria-hidden="true" />
   </div>;
