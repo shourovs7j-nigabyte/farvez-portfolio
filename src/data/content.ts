@@ -84,18 +84,22 @@ export const clientSites: ClientSite[] = [
   { name: "Blaze", type: "AI Marketing Chatbot", owner: "Blaze AI", image: "blaze-ai.png", url: "https://www.blaze.ai/", chatbot: true },
 ];
 
-export type LiveApp = { name: string; category: string; platform: string; icon: string; screenshot: string; url: string; colors: string };
+export type LiveApp = { name: string; category: string; platform: string; icon?: string; screenshot?: string; url: string; colors: string; landscape?: boolean };
 export const liveApps: LiveApp[] = [
-  { name: "Help Me Speak", category: "AI Translator and AI Tool", platform: "Google Play", icon: "help-me-speak-icon.png", screenshot: "help-me-speak-screen.png", url: "https://play.google.com/store/apps/details?id=com.nureldin.helpmespeak&hl=en", colors: "#1677ff,#6d38e8" },
-  { name: "ChefStarz", category: "AI Recipe App", platform: "App Store", icon: "chefstarz-icon.jpg", screenshot: "chefstarz-screen.webp", url: "https://apps.apple.com/pk/app/chefstarz/id6764403899", colors: "#ff7a18,#f43f5e" },
-  { name: "TailsDate", category: "Pet Dating App", platform: "Google Play", icon: "tailsdate-icon.jpg", screenshot: "tailsdate-screen.png", url: "https://play.google.com/store/apps/details?id=com.natderwin.tails_date&hl=en", colors: "#f65d8f,#8b5cf6" },
-  { name: "DUDU Car Malaysia", category: "Uber-like Ride Sharing App", platform: "App Store", icon: "dudu-car-icon.jpg", screenshot: "dudu-car-screen.webp", url: "https://apps.apple.com/us/app/dudu-car-malaysia/id6751107228", colors: "#13b981,#0ea5e9" },
-  { name: "AccuraMeet", category: "Networking and Meeting App", platform: "Google Play", icon: "accurameet-icon.png", screenshot: "accurameet-screen.jpg", url: "https://play.google.com/store/apps/details?id=com.sagigroup.accurameet&pli=1", colors: "#2563eb,#7c3aed" },
+  { name: "Towqi", category: "Services App", platform: "Google Play", screenshot: "towqi-screen.png", url: "https://play.google.com/store/apps/details?id=com.app.tuqi&hl=en", colors: "#53b4ff,#154db4" },
+  { name: "MindMate", category: "AI Mood Coach", platform: "Google Play", screenshot: "mindmate-screen.png", url: "https://play.google.com/store/apps/details?id=com.mindmate.moodtracker&hl=en", colors: "#7c5cff,#43bc96" },
+  { name: "Slatable", category: "Self Tape App", platform: "App Store", screenshot: "slatable-screen.jpg", url: "https://apps.apple.com/us/app/slatable-self-tape-yourself/id1080031696", colors: "#295d93,#d6e8ff" },
+  { name: "BookCabin", category: "Flights & Hotels", platform: "Google Play", screenshot: "bookcabin-screen.png", url: "https://play.google.com/store/apps/details?id=com.kabinkitatop.bookcabin&hl=en", colors: "#14a1b0,#f6b23c" },
+  { name: "Mimiq GO", category: "Connected Device App", platform: "App Store", screenshot: "mimiq-go-screen.jpg", url: "https://apps.apple.com/us/app/mimiq-go/id1307590126", colors: "#de7e45,#255887" },
   { name: "Runwey", category: "Fashion Discovery App", platform: "Google Play", icon: "runwey-icon.png", screenshot: "runwey-screen.png", url: "https://play.google.com/store/apps/details?id=com.joshua.runwey", colors: "#111827,#ec4899" },
-  { name: "Pentagon Care Staffing", category: "Healthcare Staffing App", platform: "App Store", icon: "pentagon-care-icon.jpg", screenshot: "pentagon-care-screen.webp", url: "https://apps.apple.com/us/app/pentagon-care-staffing/id6738979360", colors: "#0f766e,#38bdf8" },
-  { name: "WoContacts", category: "Service Providing App", platform: "Google Play", icon: "wocontacts-icon.png", screenshot: "wocontacts-screen.png", url: "https://play.google.com/store/apps/details?id=com.hkk4coding.wocontacts", colors: "#0ea5e9,#22c55e" },
+  { name: "TopTop Football", category: "Football App", platform: "App Store", screenshot: "toptop-football-screen.jpg", url: "https://apps.apple.com/us/app/toptop-football/id6761208339", colors: "#115f3e,#3dda9b" },
+  { name: "Golazo Live", category: "Live Sports App", platform: "App Store", screenshot: "golazo-live-screen.jpg", url: "https://apps.apple.com/jm/app/golazo-live/id6753016723", colors: "#f45c32,#1a2b70" },
   { name: "Tripadvisor", category: "Booking App", platform: "Google Play", icon: "tripadvisor-icon.png", screenshot: "tripadvisor-screen.jpg", url: "https://play.google.com/store/apps/details?id=com.tripadvisor.tripadvisor&hl=en", colors: "#00aa6c,#047857" },
-  { name: "FitnessAI", category: "AI Powered Fitness App", platform: "Google Play", icon: "fitnessai-icon.png", screenshot: "fitnessai-screen.jpg", url: "https://play.google.com/store/apps/details?id=com.fitnessai.android&hl=en", colors: "#3b82f6,#8b5cf6" },
+  { name: "Gocal", category: "Lifestyle App", platform: "Google Play", screenshot: "gocal-screen.png", url: "https://play.google.com/store/apps/details?id=com.br.gocal&hl=en", colors: "#ff8c35,#7b62cc" },
+  { name: "ChoreFit", category: "Chore & Calorie Tracker", platform: "App Store", screenshot: "chorefit-screen.jpg", url: "https://apps.apple.com/us/app/chorefit-track-chore-calories/id6753065929", colors: "#f3a93b,#e5466f" },
+  { name: "Top War", category: "Strategy Game", platform: "Google Play", screenshot: "top-war-screen.png", url: "https://play.google.com/store/apps/details?id=com.topwar.gp&pcampaignid=merch_published_cluster_promotion_battlestar_browse_all_games", colors: "#ffba37,#227bc2", landscape: true },
+  { name: "Buddy's Fast Food", category: "Food Ordering App", platform: "App Store", screenshot: "buddys-fast-food-screen.jpg", url: "https://apps.apple.com/ca/app/buddys-fast-food/id6762189130", colors: "#ed513d,#f9b737" },
+  { name: "SplitRide", category: "Ride Sharing App", platform: "Google Play", url: "https://play.google.com/store/apps/details?id=com.loopdigital.splitride&hl=en", colors: "#45a6d7,#1d4c79" },
 ];
 
 export const automationSteps = [
