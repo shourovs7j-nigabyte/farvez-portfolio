@@ -18,29 +18,6 @@ const links = [
 export function Header() {
   const [active, setActive] = useState("#home");
   const [open, setOpen] = useState(false);
-  const [idle, setIdle] = useState(false);
-
-  useEffect(() => {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    let timer: number;
-    const wake = () => {
-      setIdle(false);
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        if (!document.querySelector(".site-header:focus-within")) setIdle(true);
-      }, 2400);
-    };
-    wake();
-    window.addEventListener("pointermove", wake, { passive: true });
-    window.addEventListener("keydown", wake);
-    window.addEventListener("focusin", wake);
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener("pointermove", wake);
-      window.removeEventListener("keydown", wake);
-      window.removeEventListener("focusin", wake);
-    };
-  }, []);
 
   useEffect(() => {
     const update = () => {
@@ -74,7 +51,7 @@ export function Header() {
   }, []);
 
   return (
-    <header className={`site-header${idle && !open ? " is-idle" : ""}`}>
+    <header className="site-header">
       <div className="header-inner">
         <a className="wordmark brand-pill motion-surface" href={fiverrProfile} target="_blank" rel="noopener noreferrer" aria-label="Open Farvez Fiverr profile"><HoverLetters text="FARVEZ" /></a>
         <nav className={`desktop-nav ${open ? "is-open" : ""}`} aria-label="Main navigation">
