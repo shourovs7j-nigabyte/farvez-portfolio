@@ -57,7 +57,7 @@ export function Hero() {
         <div className="hero-content">
           <div className="hero-embers" aria-hidden="true">{Array.from({ length: 32 }, (_, index) => <i key={index} style={{ "--ember-x": `${(index * 47) % 100}%`, "--ember-delay": `${-(index * 0.37)}s`, "--ember-size": `${index % 5 === 0 ? 3 : 2}px` } as CSSProperties} />)}</div>
           <CursorTiltHeading />
-          <p>I build fast, secure, and user-friendly Flutter apps, AI chatbots, React Native apps, and custom business websites, from elegant UI/UX design to full deployment.</p>
+          <p>We build fast, secure, and user-friendly Flutter apps, AI chatbots, React Native apps, and custom business websites, from elegant UI/UX design to full deployment.</p>
           <div className="hero-actions">
             <a className="button button-primary" href={fiverrProfile} target="_blank" rel="noopener noreferrer">View Fiverr Profile <span aria-hidden="true">↗</span></a>
             <a className="button button-outline" href={fiverrInbox} target="_blank" rel="noopener noreferrer">Get a Quote <span aria-hidden="true">↗</span></a>

@@ -10,10 +10,12 @@ const sparks = [
 
 export function SparkBackground() {
   return <div className="spark-background" aria-hidden="true">
-    {sparks.map(([x,y,delay,size],index) => <span key={index} className="spark" style={{
+    {sparks.map(([x,y,delay,size],index) => <span key={index} className={`spark space-star space-star-${index % 3}`} style={{
       left: `${x}%`, top: `${y}%`, width: size, height: size,
-      "--spark-delay": `${-delay}s`, "--spark-duration": `${3.6 + (index % 5) * .65}s`,
-      "--spark-sway": `${(index % 2 ? 1 : -1) * (16 + index % 25)}px`,
+      "--spark-delay": `${-(delay * 1.7 + (index % 7))}s`,
+      "--spark-duration": `${index % 3 === 0 ? 17 + (index % 4) * 2 : index % 3 === 1 ? 11 + (index % 5) : 6 + (index % 4)}s`,
+      "--star-x": `${Math.round((x - 50) * (index % 3 === 2 ? 4.4 : index % 3 === 1 ? 2.8 : 1.7))}px`,
+      "--star-y": `${Math.round((y - 50) * (index % 3 === 2 ? 3.4 : index % 3 === 1 ? 2.1 : 1.3))}px`,
     } as CSSProperties} />)}
   </div>;
 }
