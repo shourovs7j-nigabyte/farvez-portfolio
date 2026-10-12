@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 600" fill="none" role="img" aria-label="White code logo">
   <defs>
-    <linearGradient id="glass" x1="110" y1="160" x2="455" y2="435" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset=".57" stop-color="#f2faff"/><stop offset="1" stop-color="#b7e0ff"/></linearGradient>
+    <linearGradient id="glass" x1="110" y1="160" x2="455" y2="435" gradientUnits="userSpaceOnUse"><stop stop-color="#f3ffd9"/><stop offset=".57" stop-color="#baff5a"/><stop offset="1" stop-color="#79e900"/></linearGradient>
     <filter id="glow" x="0" y="0" width="560" height="600" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="12"/></filter>
   </defs>
-  <g stroke="#68b6ff" stroke-width="48" stroke-linecap="round" stroke-linejoin="round" opacity=".4" filter="url(#glow)">
+  <g stroke="#a3ff12" stroke-width="48" stroke-linecap="round" stroke-linejoin="round" opacity=".5" filter="url(#glow)">
     <path d="M237 166 105 300 237 434"/><path d="M333 260 255 350"/><path d="M326 166 458 300 326 434"/>
   </g>
   <g stroke="url(#glass)" stroke-width="38" stroke-linecap="round" stroke-linejoin="round">
