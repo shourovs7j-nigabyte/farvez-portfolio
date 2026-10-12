@@ -7,17 +7,18 @@ type Point3 = [number, number, number];
 type Face = { points: Point3[]; side: boolean };
 
 const strokes: [number, number][][] = [
-  [[208, 198], [95, 300], [208, 402]],
-  [[318, 166], [242, 434]],
-  [[352, 198], [465, 300], [352, 402]],
+  // Trace the supplied white code mark: paired chevrons with a short inner cut.
+  [[237, 166], [105, 300], [237, 434]],
+  [[333, 260], [255, 350]],
+  [[326, 166], [458, 300], [326, 434]],
 ];
 
 function segmentFaces(a: [number, number], b: [number, number]): Face[] {
   const dx = b[0] - a[0];
   const dy = b[1] - a[1];
   const length = Math.hypot(dx, dy);
-  const nx = -dy / length * 15;
-  const ny = dx / length * 15;
+  const nx = -dy / length * 19;
+  const ny = dx / length * 19;
   const front: Point3[] = [[a[0] + nx, a[1] + ny, 23], [b[0] + nx, b[1] + ny, 23], [b[0] - nx, b[1] - ny, 23], [a[0] - nx, a[1] - ny, 23]];
   const back: Point3[] = front.map(([x, y]) => [x, y, -23]);
   return [
@@ -96,7 +97,7 @@ function drawScene(ctx: CanvasRenderingContext2D, width: number, height: number,
   {
     for (const stroke of strokes) {
       const points = stroke.map(([x, y]) => project([x, y, visibleDepth]));
-      const faceWidth = Math.max(2, 29 * ratio * Math.abs(Math.cos(angleY)));
+      const faceWidth = Math.max(2, 38 * ratio * Math.abs(Math.cos(angleY)));
       const glass = ctx.createLinearGradient(points[0].x, points[0].y, points[points.length - 1].x + 1, points[points.length - 1].y + 1);
       glass.addColorStop(0, "#ffffff");
       glass.addColorStop(.45, "#e8f6ff");
@@ -186,6 +187,6 @@ export function HeroCode3D() {
 
   return <div ref={scene} className="hero-code-scene" role="img" aria-label="Floating three-dimensional white and blue code logo" onPointerMove={followPointer} onPointerLeave={() => { pointer.current = { x: 0, y: 0 }; }}>
     <canvas ref={canvas} className={`hero-code-canvas${ready ? " is-ready" : ""}`} aria-hidden="true" />
-    <Image src="/hero-code-glass.svg" alt="" width={560} height={600} priority className="profile-photo hero-code-fallback" aria-hidden="true" />
+    <Image src="/hero-logo-reference.svg" alt="" width={560} height={600} priority className="profile-photo hero-code-fallback" aria-hidden="true" />
   </div>;
 }
