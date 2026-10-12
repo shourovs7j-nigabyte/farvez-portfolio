@@ -48,13 +48,18 @@
 .spark-background::before{opacity:.39;background-image:radial-gradient(1px 1px at 17px 36px,#d5ffc3 99%,transparent),radial-gradient(1px 1px at 102px 179px,#7cb1d9 99%,transparent);background-size:211px 263px,337px 301px;animation:space-drift 48s linear infinite}
 .spark-background::after{opacity:.24;background-image:radial-gradient(2px 2px at 41px 72px,#afff62 40%,transparent),radial-gradient(1px 1px at 117px 33px,#fff 99%,transparent);background-size:401px 379px,283px 367px;animation:space-drift 75s linear infinite reverse}
 @keyframes space-drift{to{transform:translate3d(-6%,8%,0)}}
-.spark{box-shadow:0 0 8px 2px #d5ffac,0 0 24px 6px #a3ff128a}
+.spark.space-star{background:#dcffb5;animation:space-flight var(--spark-duration) linear var(--spark-delay) infinite;will-change:transform,opacity}
+.spark.space-star::after{display:none}
+.spark.space-star-0{box-shadow:0 0 5px #baff6b,0 0 12px #a3ff1255;filter:blur(.7px)}
+.spark.space-star-1{box-shadow:0 0 8px 2px #cbff8d,0 0 20px #a3ff1277;filter:blur(.25px)}
+.spark.space-star-2{box-shadow:0 0 9px 2px #ebffc8,0 0 26px 5px #a3ff1299}
+@keyframes space-flight{0%{opacity:0;transform:translate3d(0,0,0) scale(.22)}12%{opacity:.55}65%{opacity:.95}100%{opacity:0;transform:translate3d(var(--star-x),var(--star-y),0) scale(2.8)}}
 
-/* The code symbol floats in a blue-white pool of light, without a panel. */
-.hero-code-scene::before{content:"";position:absolute;inset:14% 9%;border-radius:50%;background:radial-gradient(ellipse,rgba(37,93,191,.15),rgba(57,146,193,.045) 40%,transparent 70%);filter:blur(23px);animation:hero-space-breathe 8s ease-in-out infinite alternate}
-.hero-code-scene::after{content:"";position:absolute;left:12%;right:12%;top:18%;bottom:15%;border:1px solid rgba(141,202,255,.07);border-radius:50%;transform:rotate(-23deg);box-shadow:0 0 35px rgba(89,145,255,.055);pointer-events:none}
-.hero-code-canvas{filter:drop-shadow(0 0 15px rgba(127,192,255,.38))}
-.hero-code-fallback{filter:grayscale(1) brightness(1.8) drop-shadow(0 0 18px #6bafff)}
+/* The code symbol floats in the same neon green light as the hero title. */
+.hero-code-scene::before{content:"";position:absolute;inset:14% 9%;border-radius:50%;background:radial-gradient(ellipse,rgba(130,255,24,.15),rgba(96,195,32,.045) 40%,transparent 70%);filter:blur(23px);animation:hero-space-breathe 8s ease-in-out infinite alternate}
+.hero-code-scene::after{content:"";position:absolute;left:12%;right:12%;top:18%;bottom:15%;border:1px solid rgba(175,255,92,.09);border-radius:50%;transform:rotate(-23deg);box-shadow:0 0 35px rgba(163,255,18,.08);pointer-events:none}
+.hero-code-canvas{filter:drop-shadow(0 0 15px rgba(163,255,18,.48))}
+.hero-code-fallback{filter:drop-shadow(0 0 18px #a3ff12)}
 @keyframes hero-space-breathe{to{transform:scale(1.09);opacity:.72}}
 
 /* Figma collection. */
@@ -81,4 +86,4 @@ a.figma-card:hover .figma-preview img,a.figma-card:focus-visible .figma-preview 
 #live-projects .app-screen-unavailable strong{font-size:20px}
 #live-projects .app-screen-unavailable span{font-size:10px;color:#a6bbc0}
 #live-projects .app-card.is-landscape .phone-screen>img{object-fit:contain;background:#060909}
-@media(prefers-reduced-motion:reduce){.spark-background::before,.spark-background::after,.hero-code-scene::before{animation:none}}
+@media(prefers-reduced-motion:reduce){.spark-background::before,.spark-background::after,.hero-code-scene::before,.spark.space-star{animation:none;opacity:.65}}
