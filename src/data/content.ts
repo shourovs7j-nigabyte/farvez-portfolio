@@ -14,9 +14,9 @@ export const gigs: Gig[] = [
     "description": "Mobile app development for Android and iOS, including AI app creation.",
     "price": 205,
     "url": "https://www.fiverr.com/farvez_hossen/reskin-and-modify-android-app-or-setup-codecanyon-code?ref_ctx_id=f3dc35a5d6ea4825805b0cf99f147605&pckg_id=1&source=seller_page",
-    "image": "/assets/gigs/cross-platform-executive-chair.webp",
-    "imageWidth": 1536,
-    "imageHeight": 1024
+    "image": "/assets/gigs/cross-platform-mobile-app-development-ios-android.png",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   {
     "id": "ai-mobile",
