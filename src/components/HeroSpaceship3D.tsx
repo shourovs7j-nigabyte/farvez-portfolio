@@ -13,6 +13,7 @@ const point = (x: number, y: number, z = 0) => new THREE.Vector3((x - IMAGE_WIDT
 // are real geometry; the original image is projected onto the front surfaces.
 const parts = [
   { depth: 0.23, outline: [[23,249],[31,196],[48,143],[73,100],[117,66],[163,45],[234,28],[329,17],[300,39],[253,64],[211,86],[178,115],[147,148],[112,181],[74,214]] },
+  { depth: 0.31, outline: [[136,114],[171,84],[209,76],[247,88],[275,108],[266,129],[231,115],[202,117],[170,142]] },
   { depth: 0.29, outline: [[178,377],[236,355],[309,330],[380,298],[447,264],[499,222],[541,171],[547,112],[568,158],[573,214],[562,264],[531,301],[475,332],[404,351],[305,369]] },
   { depth: 0.2, outline: [[330,140],[369,144],[414,163],[462,175],[497,151],[543,112],[561,153],[546,206],[509,218],[470,207],[433,195],[380,186],[349,173]] },
   { depth: 0.44, outline: [[196,246],[202,208],[220,166],[244,128],[279,96],[316,79],[349,73],[384,80],[413,91],[445,78],[469,82],[472,121],[454,155],[428,178],[381,190],[347,208],[303,224],[254,244]] },
@@ -51,7 +52,7 @@ function addEngine(ship: any, color: number) {
   const metal = new THREE.MeshStandardMaterial({ color: 0x242722, metalness: 0.88, roughness: 0.24 });
   const glow = new THREE.MeshBasicMaterial({ color, toneMapped: false });
   const nozzle = new THREE.Group();
-  nozzle.position.copy(point(450, 100, -0.2));
+  nozzle.position.copy(point(450, 100, 0.1));
   nozzle.rotation.z = -Math.PI / 2 + 0.18;
   const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.34, 0.72, 32), metal);
   nozzle.add(barrel);
@@ -65,6 +66,7 @@ function addEngine(ship: any, color: number) {
   }));
   core.rotation.z = Math.PI;
   core.position.y = -0.9;
+  core.position.z = 0.35;
   nozzle.add(core);
   const flame = new THREE.Mesh(new THREE.ConeGeometry(0.34, 1.9, 32, 8, true), new THREE.MeshBasicMaterial({
     color: 0xff6a16, transparent: true, opacity: 0.52, blending: THREE.AdditiveBlending,
@@ -72,6 +74,7 @@ function addEngine(ship: any, color: number) {
   }));
   flame.rotation.z = Math.PI;
   flame.position.y = -1.22;
+  flame.position.z = 0.35;
   nozzle.add(flame);
   ship.add(nozzle);
   const engineLight = new THREE.PointLight(0xff8b36, 12, 4);
