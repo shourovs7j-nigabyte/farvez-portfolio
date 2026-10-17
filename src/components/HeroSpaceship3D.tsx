@@ -194,15 +194,51 @@ export function HeroSpaceship3D() {
     let frame = 0;
     let pointerX = 0;
     let pointerY = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let activePointer: number | null = null;
+    let dragX = 0;
+    let dragY = 0;
+    let originX = 0;
+    let originY = 0;
     const size = () => { const width = host.clientWidth, height = host.clientHeight; if (!width || !height) return; camera.aspect = width / height; camera.updateProjectionMatrix(); renderer.setSize(width, height, false); renderer.render(scene, camera); };
     const resize = new ResizeObserver(size);
     resize.observe(host);
-    const onPointer = (event: PointerEvent) => { const box = host.getBoundingClientRect(); pointerX = (event.clientX - box.left) / box.width - 0.5; pointerY = (event.clientY - box.top) / box.height - 0.5; };
+    const onPointer = (event: PointerEvent) => {
+      const box = host.getBoundingClientRect();
+      pointerX = (event.clientX - box.left) / box.width - 0.5;
+      pointerY = (event.clientY - box.top) / box.height - 0.5;
+      if (activePointer !== event.pointerId) return;
+      const worldHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      targetX = THREE.MathUtils.clamp(originX + (event.clientX - dragX) * worldHeight * camera.aspect / box.width, -1.1, 1.1);
+      targetY = THREE.MathUtils.clamp(originY - (event.clientY - dragY) * worldHeight / box.height, -0.85, 0.85);
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      activePointer = event.pointerId;
+      dragX = event.clientX;
+      dragY = event.clientY;
+      originX = targetX;
+      originY = targetY;
+      host.setPointerCapture(event.pointerId);
+      host.classList.add("is-dragging");
+      event.preventDefault();
+    };
+    const onPointerUp = (event: PointerEvent) => {
+      if (activePointer !== event.pointerId) return;
+      activePointer = null;
+      host.classList.remove("is-dragging");
+      if (host.hasPointerCapture(event.pointerId)) host.releasePointerCapture(event.pointerId);
+    };
+    host.addEventListener("pointerdown", onPointerDown);
     host.addEventListener("pointermove", onPointer);
+    host.addEventListener("pointerup", onPointerUp);
+    host.addEventListener("pointercancel", onPointerUp);
     const clock = new THREE.Clock();
     const render = () => {
       if (!visible) return;
-      const t = clock.getElapsedTime();
+      const delta = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
       flames.forEach((material: any) => { material.uniforms.uTime.value = reduced ? 0 : t; });
       sparkGroups.forEach(({ geometry, positions, side }) => {
         for (let i = 0; i < positions.length / 3; i++) {
@@ -218,9 +254,10 @@ export function HeroSpaceship3D() {
       if (!reduced) {
         ship.rotation.y = -0.3 + Math.sin(t * 0.38) * 0.5 + pointerX * 0.2;
         ship.rotation.x = -0.1 + Math.sin(t * 0.25) * 0.09 - pointerY * 0.15;
-        ship.rotation.z = -0.33 + Math.sin(t * 0.32) * 0.09;
-        ship.position.y = Math.sin(t * 0.9) * 0.11;
+        ship.rotation.z = -0.33 + Math.sin(t * 0.32) * 0.09 + (targetX - ship.position.x) * 0.09;
       }
+      ship.position.x = THREE.MathUtils.damp(ship.position.x, targetX, 13, delta);
+      ship.position.y = THREE.MathUtils.damp(ship.position.y, targetY + (reduced ? 0 : Math.sin(t * 0.9) * 0.11), 13, delta);
       renderer.render(scene, camera);
       frame = requestAnimationFrame(render);
     };
@@ -228,7 +265,7 @@ export function HeroSpaceship3D() {
     observer.observe(host);
     size();
     frame = requestAnimationFrame(render);
-    return () => { observer.disconnect(); resize.disconnect(); host.removeEventListener("pointermove", onPointer); cancelAnimationFrame(frame); scene.traverse((object: any) => { if (object instanceof THREE.Mesh || object instanceof THREE.Points) { object.geometry.dispose(); const materials = Array.isArray(object.material) ? object.material : [object.material]; materials.forEach((material: any) => material.dispose()); } }); sparkMap.dispose(); renderer.dispose(); renderer.domElement.remove(); };
+    return () => { observer.disconnect(); resize.disconnect(); host.removeEventListener("pointerdown", onPointerDown); host.removeEventListener("pointermove", onPointer); host.removeEventListener("pointerup", onPointerUp); host.removeEventListener("pointercancel", onPointerUp); cancelAnimationFrame(frame); scene.traverse((object: any) => { if (object instanceof THREE.Mesh || object instanceof THREE.Points) { object.geometry.dispose(); const materials = Array.isArray(object.material) ? object.material : [object.material]; materials.forEach((material: any) => material.dispose()); } }); sparkMap.dispose(); renderer.dispose(); renderer.domElement.remove(); };
   }, []);
-  return <div className="hero-spaceship-scene" ref={mount} role="img" aria-label="Real-time three-dimensional neon green spacecraft floating in space"><span className="hero-spaceship-fallback-icon" aria-hidden="true">✦</span></div>;
+  return <div className="hero-spaceship-scene" ref={mount} role="img" aria-label="Draggable three-dimensional spacecraft. Press and drag to move it within the hero."><span className="hero-spaceship-fallback-icon" aria-hidden="true">✦</span></div>;
 }
