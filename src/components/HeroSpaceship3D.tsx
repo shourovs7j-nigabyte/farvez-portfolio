@@ -85,34 +85,69 @@ function buildShip() {
   const flames: any[] = [];
   const sparkGroups: { geometry: any; positions: Float32Array; side: number }[] = [];
   const sparkMap = sparkTexture();
-  const hull = new THREE.MeshPhysicalMaterial({ color: 0x35413c, metalness: 0.79, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.16 });
-  const wing = new THREE.MeshPhysicalMaterial({ color: 0x52605a, metalness: 0.78, roughness: 0.25, clearcoat: 0.8 });
+  const hull = new THREE.MeshPhysicalMaterial({ color: 0x303833, metalness: 0.86, roughness: 0.29, clearcoat: 0.75, clearcoatRoughness: 0.19 });
+  const wing = new THREE.MeshPhysicalMaterial({ color: 0x505a51, metalness: 0.83, roughness: 0.32, clearcoat: 0.65 });
+  const armor = new THREE.MeshPhysicalMaterial({ color: 0x697166, metalness: 0.78, roughness: 0.38, clearcoat: 0.45 });
   const inset = new THREE.MeshStandardMaterial({ color: 0x07100e, metalness: 0.8, roughness: 0.28 });
   const light = new THREE.MeshBasicMaterial({ color: lime, toneMapped: false });
   const glass = new THREE.MeshPhysicalMaterial({ color: 0x184f46, metalness: 0.45, roughness: 0.08, transmission: 0.24, clearcoat: 1, transparent: true, opacity: 0.93 });
 
-  // The hull, wings, cockpit, and engines are separate solid meshes, so the ship
-  // remains three-dimensional as it turns rather than rotating a flat image.
-  ship.add(plate([[0, 2.25], [-0.39, 1.45], [-0.57, -0.85], [-0.4, -1.6], [0, -1.84], [0.4, -1.6], [0.57, -0.85], [0.39, 1.45]], 0.55, hull));
+  // A solid faceted fuselage and two open crescent wings follow concept 03.
+  // Every structural piece has depth, allowing the silhouette to hold up in rotation.
+  ship.add(plate([[0, 2.35], [-0.24, 1.88], [-0.48, 0.98], [-0.62, -0.45], [-0.48, -1.25], [0, -1.76], [0.48, -1.25], [0.62, -0.45], [0.48, 0.98], [0.24, 1.88]], 0.63, hull));
+  const spine = plate([[0, 2.23], [-0.16, 1.79], [-0.21, -0.83], [0, -1.37], [0.21, -0.83], [0.16, 1.79]], 0.035, wing);
+  spine.position.z = 0.67;
+  ship.add(spine);
   for (const side of [-1, 1]) {
     const flip = (x: number) => side * x;
-    const mainWing = plate([[flip(0.39), 0.85], [flip(2.15), -0.55], [flip(2.57), -1.48], [flip(1.68), -1.28], [flip(0.52), -0.35]], 0.23, wing);
-    mainWing.position.z = 0.09;
-    ship.add(mainWing);
-    const innerWing = plate([[flip(0.48), 0.29], [flip(1.84), -0.82], [flip(2.18), -1.25], [flip(1.54), -1.06], [flip(0.53), -0.21]], 0.028, inset);
-    innerWing.position.z = 0.38;
-    ship.add(innerWing);
+    const arm = plate([[flip(0.42), 0.63], [flip(1.69), 1.45], [flip(2.31), 1.48], [flip(1.51), 0.78], [flip(0.67), -0.34]], 0.24, hull);
+    arm.position.z = 0.13;
+    ship.add(arm);
+    const crescent = plate([
+      [flip(1.59), 1.67], [flip(2.55), 1.9], [flip(3.05), 1.75],
+      [flip(2.77), 1.49], [flip(2.38), 1.16], [flip(2.09), 0.48],
+      [flip(2.1), -0.32], [flip(2.46), -1.36], [flip(2.88), -2.04],
+      [flip(2.39), -1.78], [flip(1.92), -1.17], [flip(1.73), -0.45],
+      [flip(1.72), 0.39], [flip(1.93), 1.04],
+    ], 0.24, wing);
+    crescent.position.z = 0.05;
+    ship.add(crescent);
+    const wingInset = plate([[flip(1.88), 1.38], [flip(2.48), 1.69], [flip(2.72), 1.65], [flip(2.3), 1.2], [flip(1.92), 0.42]], 0.025, inset);
+    wingInset.position.z = 0.34;
+    ship.add(wingInset);
+    const wingTip = plate([[flip(2.35), -1.43], [flip(2.88), -2.04], [flip(2.55), -1.91], [flip(2.16), -1.53]], 0.045, armor);
+    wingTip.position.z = 0.34;
+    ship.add(wingTip);
     ship.add(line([
-      new THREE.Vector3(flip(0.53), 0.5, 0.43),
-      new THREE.Vector3(flip(1.72), -0.62, 0.43),
-      new THREE.Vector3(flip(2.28), -1.36, 0.39),
-    ], light, 0.018));
-    const fin = plate([[flip(0.46), -0.98], [flip(1.12), -1.73], [flip(0.78), -1.6], [flip(0.39), -1.4]], 0.39, hull);
-    fin.position.z = 0.32;
-    ship.add(fin);
+      new THREE.Vector3(flip(0.57), 0.48, 0.48),
+      new THREE.Vector3(flip(1.52), 1.08, 0.44),
+      new THREE.Vector3(flip(2.38), 1.69, 0.38),
+    ], light, 0.028));
+    ship.add(line([
+      new THREE.Vector3(flip(1.91), 0.87, 0.4),
+      new THREE.Vector3(flip(1.87), -0.34, 0.4),
+      new THREE.Vector3(flip(2.15), -1.16, 0.39),
+      new THREE.Vector3(flip(2.58), -1.77, 0.4),
+    ], light, 0.021));
+    const spar = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 1.74, 12), hull);
+    spar.position.set(flip(1.18), 0.42, 0.35);
+    spar.rotation.z = side * -0.9;
+    ship.add(spar);
+    const hub = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.07, 8, 28), armor);
+    hub.position.set(flip(1.74), 0.95, 0.47);
+    ship.add(hub);
+    const hubCore = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.12, 20), light);
+    hubCore.rotation.x = Math.PI / 2;
+    hubCore.position.set(flip(1.74), 0.95, 0.49);
+    ship.add(hubCore);
+    for (let i = 0; i < 4; i++) {
+      const panel = plate([[flip(0.68 + i * 0.23), -0.18 - i * 0.15], [flip(0.82 + i * 0.23), -0.31 - i * 0.15], [flip(0.78 + i * 0.23), -0.48 - i * 0.15], [flip(0.63 + i * 0.23), -0.34 - i * 0.15]], 0.02, armor);
+      panel.position.z = 0.38;
+      ship.add(panel);
+    }
 
     const engine = new THREE.Group();
-    engine.position.set(flip(0.47), -1.75, 0.31);
+    engine.position.set(flip(0.56), -1.55, 0.22);
     const casing = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.28, 0.58, 32), hull);
     engine.add(casing);
     const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.015, 32), new THREE.MeshBasicMaterial({ color: 0xc9f9ff, toneMapped: false }));
@@ -138,25 +173,25 @@ function buildShip() {
     sparkGroups.push({ geometry, positions, side });
     ship.add(engine);
     const engineGlow = new THREE.PointLight(0xff8a28, 16, 3);
-    engineGlow.position.set(flip(0.47), -2.18, 0.7);
+    engineGlow.position.set(flip(0.56), -1.98, 0.7);
     ship.add(engineGlow);
   }
   const canopy = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), glass);
-  canopy.scale.set(0.37, 0.88, 0.18);
-  canopy.position.set(0, 0.64, 0.58);
+  canopy.scale.set(0.35, 0.78, 0.21);
+  canopy.position.set(0, 0.67, 0.71);
   ship.add(canopy);
   const canopyRim = line([
-    new THREE.Vector3(0, 1.56, 0.57), new THREE.Vector3(-0.33, 1.09, 0.62),
-    new THREE.Vector3(-0.34, 0.15, 0.62), new THREE.Vector3(0, -0.24, 0.58),
-    new THREE.Vector3(0.34, 0.15, 0.62), new THREE.Vector3(0.33, 1.09, 0.62),
-    new THREE.Vector3(0, 1.56, 0.57),
+    new THREE.Vector3(0, 1.54, 0.75), new THREE.Vector3(-0.31, 1.09, 0.77),
+    new THREE.Vector3(-0.33, 0.13, 0.77), new THREE.Vector3(0, -0.15, 0.72),
+    new THREE.Vector3(0.33, 0.13, 0.77), new THREE.Vector3(0.31, 1.09, 0.77),
+    new THREE.Vector3(0, 1.54, 0.75),
   ], light, 0.012);
   ship.add(canopyRim);
-  const centerRidge = plate([[0, 2.18], [-0.11, 1.78], [-0.13, 1.45], [0.13, 1.45], [0.11, 1.78]], 0.03, wing);
-  centerRidge.position.z = 0.59;
+  const centerRidge = plate([[0, 2.34], [-0.13, 1.93], [-0.17, 1.52], [0.17, 1.52], [0.13, 1.93]], 0.03, armor);
+  centerRidge.position.z = 0.68;
   ship.add(centerRidge);
-  ship.scale.setScalar(0.92);
-  ship.rotation.set(-0.1, -0.3, -0.33);
+  ship.scale.setScalar(0.78);
+  ship.rotation.set(-0.08, -0.25, -0.3);
   return { ship, flames, sparkGroups, sparkMap };
 }
 
