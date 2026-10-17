@@ -20,8 +20,71 @@ function line(points: any[], material: any, radius = 0.018) {
   return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 40, radius, 7, false), material);
 }
 
+function flameMaterial(core: boolean) {
+  return new THREE.ShaderMaterial({
+    uniforms: { uTime: { value: 0 } },
+    vertexShader: `
+      uniform float uTime;
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        vec3 p = position;
+        float tail = 1.0 - uv.y;
+        float ripple = sin(uv.x * 39.0 + uTime * 10.0 + tail * 13.0)
+          * sin(uv.x * 23.0 - uTime * 7.0 + tail * 24.0);
+        p.xz *= 1.0 + ripple * tail * 0.17;
+        p.x += sin(uTime * 8.0 + tail * 13.0) * tail * tail * 0.045;
+        p.z += cos(uTime * 7.0 + tail * 16.0) * tail * tail * 0.045;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      varying vec2 vUv;
+      void main() {
+        float tail = 1.0 - vUv.y;
+        float turbulence = sin(vUv.x * 71.0 + tail * 33.0 + uTime * 15.0)
+          * sin(vUv.x * 43.0 - tail * 27.0 - uTime * 11.0);
+        float breakup = smoothstep(0.72, 0.24, tail + turbulence * tail * 0.13);
+        float flicker = 0.82 + 0.18 * sin(uTime * 23.0 + vUv.x * 31.0);
+        ${core ? `
+          vec3 color = mix(vec3(0.66, 0.96, 1.0), vec3(0.28, 0.7, 1.0), smoothstep(0.1, 0.75, tail));
+          float alpha = 0.85 * breakup * flicker;
+        ` : `
+          vec3 color = mix(vec3(1.0, 0.88, 0.34), vec3(1.0, 0.13, 0.015), smoothstep(0.1, 0.72, tail));
+          float alpha = 0.64 * breakup * flicker;
+        `}
+        alpha *= smoothstep(0.0, 0.08, tail) * (1.0 - smoothstep(0.78, 1.0, tail));
+        gl_FragColor = vec4(color, alpha);
+      }
+    `,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide,
+    toneMapped: false,
+  });
+}
+
+function sparkTexture() {
+  const size = 32;
+  const data = new Uint8Array(size * size * 4);
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const radius = Math.hypot((x + 0.5 - size / 2) / (size / 2), (y + 0.5 - size / 2) / (size / 2));
+    const index = (y * size + x) * 4;
+    data[index] = 255; data[index + 1] = 214; data[index + 2] = 110;
+    data[index + 3] = Math.round(255 * Math.pow(Math.max(0, 1 - radius), 2.5));
+  }
+  const texture = new THREE.DataTexture(data, size, size, THREE.RGBAFormat);
+  texture.needsUpdate = true;
+  return texture;
+}
+
 function buildShip() {
   const ship = new THREE.Group();
+  const flames: any[] = [];
+  const sparkGroups: { geometry: any; positions: Float32Array; side: number }[] = [];
+  const sparkMap = sparkTexture();
   const hull = new THREE.MeshPhysicalMaterial({ color: 0x35413c, metalness: 0.79, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.16 });
   const wing = new THREE.MeshPhysicalMaterial({ color: 0x52605a, metalness: 0.78, roughness: 0.25, clearcoat: 0.8 });
   const inset = new THREE.MeshStandardMaterial({ color: 0x07100e, metalness: 0.8, roughness: 0.28 });
@@ -50,25 +113,32 @@ function buildShip() {
 
     const engine = new THREE.Group();
     engine.position.set(flip(0.47), -1.75, 0.31);
-    const casing = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.28, 0.72, 24), hull);
-    casing.rotation.x = Math.PI / 2;
+    const casing = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.28, 0.58, 32), hull);
     engine.add(casing);
-    const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.015, 32), new THREE.MeshBasicMaterial({ color: lime, toneMapped: false }));
-    nozzle.rotation.x = Math.PI / 2;
-    nozzle.position.y = -0.1;
-    nozzle.position.z = -0.37;
+    const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.015, 32), new THREE.MeshBasicMaterial({ color: 0xc9f9ff, toneMapped: false }));
+    nozzle.position.y = -0.31;
     engine.add(nozzle);
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.21, 0.032, 8, 32), light);
-    ring.position.z = -0.39;
+    ring.rotation.x = Math.PI / 2;
+    ring.position.y = -0.32;
     engine.add(ring);
-    const plume = new THREE.Mesh(new THREE.ConeGeometry(0.2, 1.1, 32, 1, true), new THREE.MeshBasicMaterial({ color: 0x91ff35, transparent: true, opacity: 0.28, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
-    plume.rotation.z = Math.PI;
-    plume.position.y = -0.7;
-    plume.position.z = 0.13;
-    engine.add(plume);
+    for (const core of [false, true]) {
+      const flame = flameMaterial(core);
+      flames.push(flame);
+      const plume = new THREE.Mesh(new THREE.CylinderGeometry(core ? 0.095 : 0.205, 0.008, core ? 0.95 : 1.2, 36, 14, true), flame);
+      plume.position.y = core ? -0.77 : -0.85;
+      plume.position.z = 0.15;
+      engine.add(plume);
+    }
+    const positions = new Float32Array(35 * 3);
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    const sparks = new THREE.Points(geometry, new THREE.PointsMaterial({ map: sparkMap, color: 0xffad51, size: 0.09, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true }));
+    engine.add(sparks);
+    sparkGroups.push({ geometry, positions, side });
     ship.add(engine);
-    const engineGlow = new THREE.PointLight(lime, 9, 3);
-    engineGlow.position.set(flip(0.47), -2.2, 0.7);
+    const engineGlow = new THREE.PointLight(0xff8a28, 16, 3);
+    engineGlow.position.set(flip(0.47), -2.18, 0.7);
     ship.add(engineGlow);
   }
   const canopy = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), glass);
@@ -87,7 +157,7 @@ function buildShip() {
   ship.add(centerRidge);
   ship.scale.setScalar(0.92);
   ship.rotation.set(-0.1, -0.3, -0.33);
-  return ship;
+  return { ship, flames, sparkGroups, sparkMap };
 }
 
 export function HeroSpaceship3D() {
@@ -117,7 +187,7 @@ export function HeroSpaceship3D() {
     const fill = new THREE.DirectionalLight(0xc8eaff, 3);
     fill.position.set(3, 1, 6);
     scene.add(fill);
-    const ship = buildShip();
+    const { ship, flames, sparkGroups, sparkMap } = buildShip();
     scene.add(ship);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let visible = true;
@@ -133,6 +203,18 @@ export function HeroSpaceship3D() {
     const render = () => {
       if (!visible) return;
       const t = clock.getElapsedTime();
+      flames.forEach((material: any) => { material.uniforms.uTime.value = reduced ? 0 : t; });
+      sparkGroups.forEach(({ geometry, positions, side }) => {
+        for (let i = 0; i < positions.length / 3; i++) {
+          const seed = i * 12.9898 + side * 31.4;
+          const phase = ((seed * 0.317 + (reduced ? 0 : t) * (1.5 + i % 4 * 0.16)) % 1 + 1) % 1;
+          const spread = phase * phase * 0.28;
+          positions[i * 3] = Math.sin(seed * 3.1) * spread;
+          positions[i * 3 + 1] = -0.36 - phase * 1.35;
+          positions[i * 3 + 2] = 0.15 + Math.cos(seed * 2.7) * spread;
+        }
+        geometry.attributes.position.needsUpdate = true;
+      });
       if (!reduced) {
         ship.rotation.y = -0.3 + Math.sin(t * 0.38) * 0.5 + pointerX * 0.2;
         ship.rotation.x = -0.1 + Math.sin(t * 0.25) * 0.09 - pointerY * 0.15;
@@ -146,7 +228,7 @@ export function HeroSpaceship3D() {
     observer.observe(host);
     size();
     frame = requestAnimationFrame(render);
-    return () => { observer.disconnect(); resize.disconnect(); host.removeEventListener("pointermove", onPointer); cancelAnimationFrame(frame); scene.traverse((object: any) => { if (object instanceof THREE.Mesh) { object.geometry.dispose(); const materials = Array.isArray(object.material) ? object.material : [object.material]; materials.forEach((material: any) => material.dispose()); } }); renderer.dispose(); renderer.domElement.remove(); };
+    return () => { observer.disconnect(); resize.disconnect(); host.removeEventListener("pointermove", onPointer); cancelAnimationFrame(frame); scene.traverse((object: any) => { if (object instanceof THREE.Mesh || object instanceof THREE.Points) { object.geometry.dispose(); const materials = Array.isArray(object.material) ? object.material : [object.material]; materials.forEach((material: any) => material.dispose()); } }); sparkMap.dispose(); renderer.dispose(); renderer.domElement.remove(); };
   }, []);
   return <div className="hero-spaceship-scene" ref={mount} role="img" aria-label="Real-time three-dimensional neon green spacecraft floating in space"><span className="hero-spaceship-fallback-icon" aria-hidden="true">✦</span></div>;
 }
