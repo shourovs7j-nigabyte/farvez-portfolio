@@ -22,8 +22,8 @@ function line(points: any[], material: any, radius = 0.018) {
 
 function buildShip() {
   const ship = new THREE.Group();
-  const hull = new THREE.MeshPhysicalMaterial({ color: 0x101a19, metalness: 0.86, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.16 });
-  const wing = new THREE.MeshPhysicalMaterial({ color: 0x202b28, metalness: 0.9, roughness: 0.22, clearcoat: 0.8 });
+  const hull = new THREE.MeshPhysicalMaterial({ color: 0x35413c, metalness: 0.79, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.16 });
+  const wing = new THREE.MeshPhysicalMaterial({ color: 0x52605a, metalness: 0.78, roughness: 0.25, clearcoat: 0.8 });
   const inset = new THREE.MeshStandardMaterial({ color: 0x07100e, metalness: 0.8, roughness: 0.28 });
   const light = new THREE.MeshBasicMaterial({ color: lime, toneMapped: false });
   const glass = new THREE.MeshPhysicalMaterial({ color: 0x184f46, metalness: 0.45, roughness: 0.08, transmission: 0.24, clearcoat: 1, transparent: true, opacity: 0.93 });
@@ -61,11 +61,15 @@ function buildShip() {
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.21, 0.032, 8, 32), light);
     ring.position.z = -0.39;
     engine.add(ring);
-    const plume = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.8, 32, 1, true), new THREE.MeshBasicMaterial({ color: 0x91ff35, transparent: true, opacity: 0.37, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
-    plume.rotation.x = -Math.PI / 2;
-    plume.position.z = -0.75;
+    const plume = new THREE.Mesh(new THREE.ConeGeometry(0.2, 1.1, 32, 1, true), new THREE.MeshBasicMaterial({ color: 0x91ff35, transparent: true, opacity: 0.28, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+    plume.rotation.z = Math.PI;
+    plume.position.y = -0.7;
+    plume.position.z = 0.13;
     engine.add(plume);
     ship.add(engine);
+    const engineGlow = new THREE.PointLight(lime, 9, 3);
+    engineGlow.position.set(flip(0.47), -2.2, 0.7);
+    ship.add(engineGlow);
   }
   const canopy = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), glass);
   canopy.scale.set(0.37, 0.88, 0.18);
@@ -103,19 +107,18 @@ export function HeroSpaceship3D() {
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(37, 1, 0.1, 100);
     camera.position.set(0, 0, 10.8);
-    scene.add(new THREE.HemisphereLight(0xb6ffc3, 0x152319, 2.3));
-    const key = new THREE.DirectionalLight(0xffffff, 4.5);
+    scene.add(new THREE.HemisphereLight(0xd5ffe0, 0x253b2b, 3.2));
+    const key = new THREE.DirectionalLight(0xffffff, 6);
     key.position.set(-3, 5, 7);
     scene.add(key);
     const rim = new THREE.PointLight(0x83ff33, 70, 12);
     rim.position.set(3, -1, 2);
     scene.add(rim);
+    const fill = new THREE.DirectionalLight(0xc8eaff, 3);
+    fill.position.set(3, 1, 6);
+    scene.add(fill);
     const ship = buildShip();
     scene.add(ship);
-    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ color: 0x71ff31, transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending, depthWrite: false }));
-    glow.scale.set(5.8, 5.8, 1);
-    glow.position.z = -1.5;
-    scene.add(glow);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let visible = true;
     let frame = 0;
@@ -143,7 +146,7 @@ export function HeroSpaceship3D() {
     observer.observe(host);
     size();
     frame = requestAnimationFrame(render);
-    return () => { observer.disconnect(); resize.disconnect(); host.removeEventListener("pointermove", onPointer); cancelAnimationFrame(frame); scene.traverse((object: any) => { if (object instanceof THREE.Mesh) { object.geometry.dispose(); const materials = Array.isArray(object.material) ? object.material : [object.material]; materials.forEach((material: any) => material.dispose()); } else if (object instanceof THREE.Sprite) object.material.dispose(); }); glow.material.dispose(); renderer.dispose(); renderer.domElement.remove(); };
+    return () => { observer.disconnect(); resize.disconnect(); host.removeEventListener("pointermove", onPointer); cancelAnimationFrame(frame); scene.traverse((object: any) => { if (object instanceof THREE.Mesh) { object.geometry.dispose(); const materials = Array.isArray(object.material) ? object.material : [object.material]; materials.forEach((material: any) => material.dispose()); } }); renderer.dispose(); renderer.domElement.remove(); };
   }, []);
   return <div className="hero-spaceship-scene" ref={mount} role="img" aria-label="Real-time three-dimensional neon green spacecraft floating in space"><span className="hero-spaceship-fallback-icon" aria-hidden="true">✦</span></div>;
 }
