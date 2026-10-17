@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { CursorTiltHeading } from "@/components/CursorTiltHeading";
-import { HeroCode3D } from "@/components/HeroCode3D";
+import { HeroSpaceship3D } from "@/components/HeroSpaceship3D";
 import { fiverrInbox, fiverrProfile } from "@/data/content";
 
 const stats = [
@@ -65,7 +65,7 @@ export function Hero() {
           <div className="rating-line"><span className="rating-stars" aria-label="5 out of 5 stars">{Array.from({ length: 5 }, (_, index) => <span aria-hidden="true" key={index}>★</span>)}</span><span>5.0 <i /> 1000+ reviews <i /> Top Rated Agency</span></div>
         </div>
         <aside className="profile-panel" aria-label="Profile summary">
-          <div className="portrait-stage hero-3d-stage"><HeroCode3D /></div>
+          <div className="portrait-stage hero-3d-stage"><HeroSpaceship3D /></div>
           <div className="stat-grid">{stats.map((stat) => <AnimatedStat key={stat.label} {...stat} />)}</div>
         </aside>
       </div>
