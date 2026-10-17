@@ -258,8 +258,7 @@ img { display:block; max-width:100% }
 .hero-spaceship-scene.is-dragging { cursor:grabbing }
 .hero-reference-scene { display:grid; place-items:center; perspective:1100px; background:none }
 .hero-rocket-art { position:relative; width:100%; max-width:620px; aspect-ratio:603/436; transform-style:preserve-3d; will-change:transform; filter:drop-shadow(0 0 18px rgba(145,255,48,.16)); pointer-events:none }
-.hero-rocket-art img { display:block; width:100%; height:100%; object-fit:contain; user-select:none }
-.hero-rocket-art::after { content:""; position:absolute; left:0; top:0; width:48px; height:41px; background:radial-gradient(ellipse at top left,#000 36%,transparent 76%); pointer-events:none }
+.hero-rocket-art img { display:block; width:100%; height:100%; object-fit:contain; user-select:none; mix-blend-mode:screen; mask-image:radial-gradient(circle at top left,transparent 0 27px,#000 45px) }
 .hero-spaceship-scene canvas { display:block; width:100%; height:100%; filter:drop-shadow(0 0 22px rgba(161,255,51,.2)) }
 .hero-spaceship-fallback-icon { display:none }
 .hero-spaceship-fallback .hero-spaceship-fallback-icon { display:grid; place-items:center; height:100%; color:#b5ff49; font-size:clamp(130px,22vw,250px); text-shadow:0 0 35px #79ff27 }
