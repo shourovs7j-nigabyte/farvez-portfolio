@@ -254,6 +254,10 @@ img { display:block; max-width:100% }
 .hero-code-canvas { z-index:1; opacity:0; transition:opacity .35s ease; filter:drop-shadow(0 0 17px rgba(163,255,18,.42)) }
 .hero-code-canvas.is-ready { opacity:1 }
 .hero-code-fallback { object-fit:contain; opacity:1; transition:opacity .35s ease }
+.hero-spaceship-scene { position:relative; width:100%; aspect-ratio:560/600; max-height:600px; overflow:hidden; cursor:crosshair; background:radial-gradient(ellipse at 50% 52%,rgba(91,162,24,.055),transparent 66%) }
+.hero-spaceship-scene canvas { display:block; width:100%; height:100%; filter:drop-shadow(0 0 22px rgba(161,255,51,.2)) }
+.hero-spaceship-fallback-icon { display:none }
+.hero-spaceship-fallback .hero-spaceship-fallback-icon { display:grid; place-items:center; height:100%; color:#b5ff49; font-size:clamp(130px,22vw,250px); text-shadow:0 0 35px #79ff27 }
 .hero-code-canvas.is-ready + .hero-code-fallback { opacity:0 }
 
 /* More distant stars plus upward floating embers behind the headline. */
