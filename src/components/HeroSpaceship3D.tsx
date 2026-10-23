@@ -45,7 +45,7 @@ export function HeroSpaceship3D() {
           if (!active) return;
           api.start();
           api.addEventListener("viewerready", () => {
-            if (active) api.setFov(76);
+            if (active) api.setFov(60);
           });
         },
         error: () => { /* The model link below remains available if the viewer fails. */ },
@@ -73,3 +73,4 @@ export function HeroSpaceship3D() {
     </div>
   );
 }
+
