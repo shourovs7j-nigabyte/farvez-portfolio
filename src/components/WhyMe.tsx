@@ -29,40 +29,26 @@ function routePath(from: Country, to: Country) {
 export function WhyMe() {
   const [active, setActive] = useState("United States");
   const [query, setQuery] = useState("");
-  const [routeCycle, setRouteCycle] = useState(0);
-  const [arrival, setArrival] = useState<Country | null>(null);
   const [showAllCountries, setShowAllCountries] = useState(false);
-  const manualHoldUntil = useRef(0);
-  const selected = countries.find((country) => country.name === active) ?? countries[0];
+  const [routesStarted, setRoutesStarted] = useState(false);
+  const mapRef = useRef<HTMLDivElement>(null);
   const filtered = useMemo(() => clients.filter((country) => country.name.toLowerCase().includes(query.trim().toLowerCase())), [query]);
-  const path = routePath(origin, selected);
-  const travelSeconds = Math.min(2.8, Math.max(1.35, 1.15 + Math.hypot(origin.x - selected.x, origin.y - selected.y) / 32));
-
-  function chooseDestination(name: string) {
-    if (name === origin.name) return;
-    manualHoldUntil.current = Date.now() + 12000;
-    setArrival(null);
-    setActive(name);
-    setRouteCycle((cycle) => cycle + 1);
-  }
 
   useEffect(() => {
-    let nextIndex = 0;
-    const timer = window.setInterval(() => {
-      if (Date.now() < manualHoldUntil.current) return;
-      nextIndex = (nextIndex + 1) % featuredDestinations.length;
-      setArrival(null);
-      setActive(featuredDestinations[nextIndex]);
-      setRouteCycle((cycle) => cycle + 1);
-    }, 4600);
-    return () => window.clearInterval(timer);
+    const map = mapRef.current;
+    if (!map) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setRoutesStarted(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.18 });
+    observer.observe(map);
+    return () => observer.disconnect();
   }, []);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setArrival(selected), travelSeconds * 1000);
-    return () => window.clearTimeout(timer);
-  }, [active, routeCycle, travelSeconds]);
-
+  function chooseDestination(name: string) {
+    if (name !== origin.name) setActive(name);
+  }
   function selectNearest(event: React.MouseEvent<HTMLDivElement>) {
     const bounds = event.currentTarget.getBoundingClientRect();
     const point = { name: "Map selection", x: ((event.clientX - bounds.left) / bounds.width) * 100, y: ((event.clientY - bounds.top) / bounds.height) * 100 };
@@ -76,31 +62,35 @@ export function WhyMe() {
       <div className="container">
         <div className="map-block-live">
           <div className="map-header-live">
-            <div><span className="map-label-live">GLOBAL REACH</span><h2 className="map-title-live">World Domination.</h2><p className="map-intro-live">Routes begin in Bangladesh and arrive at client destinations worldwide. Choose a country to trace the journey.</p></div>
+            <div><span className="map-label-live">GLOBAL REACH</span><h2 className="map-title-live">World Domination.</h2><p className="map-intro-live">Routes radiate together from Bangladesh to client destinations worldwide. Select a country to highlight its connection.</p></div>
             <span className="map-caption-live"><i className="live-dot" /> 55 destinations</span>
           </div>
-          <div className="world-map-live" onClick={selectNearest} role="group" aria-label="Interactive world map showing one route at a time from Bangladesh to a client destination.">
+          <div ref={mapRef} className="world-map-live" onClick={selectNearest} role="group" aria-label="Interactive world map showing simultaneous routes from Bangladesh to client destinations worldwide.">
             <div className="coverage-art-live"><Image src="/assets/why-me/global-network-map-v3.png" alt="World map with green illuminated client regions" fill sizes="(max-width: 1600px) 100vw, 1300px" priority /></div>
-            <svg className="map-routes-live" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
-              <g key={`${active}-${routeCycle}`} style={{ "--route-duration": `${travelSeconds}s` } as React.CSSProperties}>
-                <path className="route-halo-live" d={path} pathLength={1} />
-                <path className="route-run-live" d={path} pathLength={1} />
-                <circle className="route-tracer-live" r="5"><animateMotion dur={`${travelSeconds}s`} path={path} fill="freeze" /></circle>
-              </g>
+            <svg className={`map-routes-live${routesStarted ? " is-live" : ""}`} viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+              {clients.map((country) => {
+                const path = routePath(origin, country);
+                const isSelected = active === country.name;
+                const isFeatured = featuredDestinations.includes(country.name);
+                return <g key={country.name} className={`map-route-group${isSelected ? " is-selected" : ""}${isFeatured ? " is-featured" : ""}`}>
+                  <path className="route-halo-live" d={path} pathLength={1} />
+                  <path className="route-run-live" d={path} pathLength={1} />
+                  {isSelected && <circle className="route-tracer-live" r="4"><animateMotion dur="2.4s" path={path} repeatCount="indefinite" /></circle>}
+                </g>;
+              })}
               <circle cx={origin.x * 10} cy={origin.y * 5} r="16" className="map-origin-halo-live" />
               <circle cx={origin.x * 10} cy={origin.y * 5} r="5" className="map-origin-live" />
             </svg>
-            {countries.map((country) => <button key={country.name} className={`map-pin-live${active === country.name ? " is-active" : ""}${country.name === "Bangladesh" ? " is-origin" : ""}${arrival?.name === country.name ? " has-arrived" : ""}`} style={{ left: `${country.x}%`, top: `${country.y}%` }} type="button" title={country.name} aria-label={`${country.name}${country.name === "Bangladesh" ? ", route origin" : ", select destination"}`} aria-pressed={active === country.name} onClick={(event) => { event.stopPropagation(); chooseDestination(country.name); }}><span /></button>)}
-            {arrival?.name === active && <span className="destination-label-live" key={`${arrival.name}-${routeCycle}`} style={{ left: `${arrival.x}%`, top: `calc(${arrival.y}% + 10px)` }}>{arrival.name}</span>}
+            {countries.map((country) => <button key={country.name} className={`map-pin-live${active === country.name ? " is-active" : ""}${country.name === "Bangladesh" ? " is-origin" : ""}`} style={{ left: `${country.x}%`, top: `${country.y}%` }} type="button" title={country.name} aria-label={`${country.name}${country.name === "Bangladesh" ? ", route origin" : ", select destination"}`} aria-pressed={active === country.name} onClick={(event) => { event.stopPropagation(); chooseDestination(country.name); }}><span /></button>)}
             <span className="origin-label-live">Bangladesh · origin</span>
             <div className="map-country-card-live" aria-live="polite"><span>SELECTED DESTINATION</span><strong>{active}</strong><small>Route from Bangladesh</small></div>
-            <span className="map-hint-live">Tap a destination · routes resume after 12 seconds</span>
+            <span className="map-hint-live">All routes live · tap a destination to highlight</span>
           </div>
           <div className="coverage-legend-live"><span><i />Client regions</span><span><i className="other-land" />Other land</span><span><i className="route-key" />Live route</span></div>
           <label className="country-search-live"><span aria-hidden="true">⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search all client countries" aria-label="Search countries" /><kbd>{filtered.length} countries</kbd></label>
-          <div className={`route-controls-live${showAllCountries || query ? " is-expanded" : ""}`} aria-label="Select a destination country">{filtered.slice(0, showAllCountries || query ? filtered.length : 12).map((country) => <button type="button" key={country.name} aria-pressed={active === country.name} className={`route-button-live${active === country.name ? " is-active" : ""}${arrival?.name === country.name ? " is-arriving" : ""}`} onClick={() => chooseDestination(country.name)}>{country.name}</button>)}{filtered.length === 0 && <span>No country found.</span>}</div>
+          <div className={`route-controls-live${showAllCountries || query ? " is-expanded" : ""}`} aria-label="Select a destination country">{filtered.slice(0, showAllCountries || query ? filtered.length : 12).map((country) => <button type="button" key={country.name} aria-pressed={active === country.name} className={`route-button-live${active === country.name ? " is-active" : ""}`} onClick={() => chooseDestination(country.name)}>{country.name}</button>)}{filtered.length === 0 && <span>No country found.</span>}</div>
           {filtered.length > 12 && <button className="route-more-live" type="button" aria-expanded={showAllCountries} onClick={() => setShowAllCountries((shown) => !shown)}>{showAllCountries ? "Show fewer countries" : `See all ${filtered.length} countries`}<span aria-hidden="true">↓</span></button>}
-          <p className="route-summary-live" aria-live="polite">Route preview: <strong>Bangladesh</strong> <span aria-hidden="true">→</span> <strong>{active}</strong><i className="live-dot" /></p>
+          <p className="route-summary-live" aria-live="polite">All routes from <strong>Bangladesh</strong> <span aria-hidden="true">→</span> <strong>55 destinations</strong> · Highlighted: <strong>{active}</strong><i className="live-dot" /></p>
           <div className="map-stats-live"><div><strong>50+</strong><span>Countries served</span></div><div><strong>Worldwide</strong><span>Remote collaboration</span></div><div><strong>Daily / weekly</strong><span>Project meetings</span></div><div><strong>24/7</strong><span>Availability</span></div></div>
         </div>
         <SectionHeading kicker="Built for serious delivery" title="Why work with me?" description="A complete product team, transparent process, and long-term accountability from kickoff to scale." />
