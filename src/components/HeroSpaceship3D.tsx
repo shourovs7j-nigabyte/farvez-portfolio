@@ -12,7 +12,7 @@ const MODEL = "/assets/cyberjet-web-meshopt.glb";
 
 export function HeroSpaceship3D() {
   const mount = useRef<HTMLDivElement>(null);
-  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     const host = mount.current;
@@ -20,31 +20,62 @@ export function HeroSpaceship3D() {
     let alive = true;
     let renderer: any;
     try {
-      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, powerPreference: "high-performance" });
     } catch {
-      setStatus("error");
+      setError(true);
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.55;
+    renderer.toneMappingExposure = 1.3;
     host.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
     camera.position.set(0, 1.05, 10.5);
     camera.lookAt(0, 0, 0);
-    scene.add(new THREE.HemisphereLight(0xd9e8ff, 0x151c24, 2.8));
-    const key = new THREE.DirectionalLight(0xe0f3ff, 3.8);
+    scene.add(new THREE.HemisphereLight(0xbaff78, 0x101d08, 2.4));
+    const key = new THREE.DirectionalLight(0xd8ffab, 3.3);
     key.position.set(-3, 5, 6);
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0x9aff3c, 2.6);
+    const rim = new THREE.DirectionalLight(0x75ff18, 4.2);
     rim.position.set(4, 2, -4);
     scene.add(rim);
     const ship = new THREE.Group();
     scene.add(ship);
+
+    // Organic shader flames stay attached to the engines as the model rotates.
+    const flameUniforms: Array<{ uTime: { value: number }; uSeed: { value: number } }> = [];
+    for (const [y, z, seed] of [[-0.17, -0.55, 0.3], [0.08, 0, 1.5], [-0.17, 0.55, 2.8]]) {
+      const uniforms = { uTime: { value: 0 }, uSeed: { value: seed } };
+      const material = new THREE.ShaderMaterial({
+        uniforms,
+        transparent: true,
+        depthWrite: false,
+        depthTest: false,
+        blending: THREE.AdditiveBlending,
+        side: THREE.DoubleSide,
+        vertexShader: "varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+        fragmentShader: `varying vec2 vUv; uniform float uTime; uniform float uSeed;
+          void main(){float travel=1.-vUv.x;float n=sin(vUv.x*32.-uTime*19.+uSeed)*.11+sin(vUv.x*67.+uTime*27.+uSeed*3.)*.055;
+          float width=mix(.38,.015,travel)*(1.+n);float across=abs(vUv.y-.5);
+          float body=1.-smoothstep(width*.65,width,across);float fade=smoothstep(0.,.12,vUv.x)*smoothstep(0.,.25,travel);
+          float flicker=.83+.17*sin(uTime*34.+vUv.x*23.+uSeed);
+          vec3 orange=vec3(1.,.21,.018);vec3 gold=vec3(1.,.66,.09);vec3 core=vec3(1.,.96,.7);
+          vec3 color=mix(orange,gold,smoothstep(.08,.8,vUv.x));color=mix(color,core,1.-smoothstep(.04,.13,across));
+          gl_FragColor=vec4(color,body*fade*flicker*.93);}`,
+      });
+      const flame = new THREE.Mesh(new THREE.PlaneGeometry(1.35, 0.72), material);
+      flame.position.set(-3.35, y, z);
+      flame.renderOrder = 10;
+      ship.add(flame);
+      flameUniforms.push(uniforms);
+    }
+    const exhaustGlow = new THREE.PointLight(0xff9a31, 3.5, 4.5);
+    exhaustGlow.position.set(-2.9, 0, 0);
+    ship.add(exhaustGlow);
 
     const loader = new GLTFLoader();
     loader.setMeshoptDecoder(MeshoptDecoder);
@@ -57,9 +88,20 @@ export function HeroSpaceship3D() {
       const scale = 6.5 / Math.max(size.x, size.y, size.z);
       model.scale.setScalar(scale);
       model.position.set(-center.x * scale, -center.y * scale, -center.z * scale);
+      model.traverse((part: any) => {
+        if (!part.isMesh) return;
+        const materials = Array.isArray(part.material) ? part.material : [part.material];
+        for (const material of materials) {
+          if (!material?.isMeshStandardMaterial) continue;
+          material.color.set(0x9bff4e);
+          material.emissive.set(0x5bff12);
+          material.emissiveIntensity = 0.5;
+          material.metalness = Math.max(material.metalness, 0.55);
+          material.needsUpdate = true;
+        }
+      });
       ship.add(model);
-      setStatus("ready");
-    }, undefined, () => { if (alive) setStatus("error"); });
+    }, undefined, () => { if (alive) setError(true); });
 
     const resize = () => {
       const width = host.clientWidth;
@@ -106,14 +148,21 @@ export function HeroSpaceship3D() {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const clock = new THREE.Clock();
     let frame = 0;
-    const render = () => {
+    let lastRender = 0;
+    let inView = true;
+    const visibility = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; }, { threshold: 0.01 });
+    visibility.observe(host);
+    const render = (now: number) => {
       if (!alive) return;
+      frame = requestAnimationFrame(render);
+      if (!inView || document.hidden || now - lastRender < 33) return;
+      lastRender = now;
       const t = clock.getElapsedTime();
-      ship.rotation.y = THREE.MathUtils.lerp(ship.rotation.y, targetY + (reduced ? 0 : Math.sin(t * 0.28) * 0.14), 0.055);
-      ship.rotation.x = THREE.MathUtils.lerp(ship.rotation.x, targetX, 0.055);
+      for (const uniforms of flameUniforms) uniforms.uTime.value = t;
+      ship.rotation.y = THREE.MathUtils.lerp(ship.rotation.y, targetY + (reduced ? 0 : Math.sin(t * 0.28) * 0.14), 0.09);
+      ship.rotation.x = THREE.MathUtils.lerp(ship.rotation.x, targetX, 0.09);
       ship.position.y = reduced ? 0 : Math.sin(t * 0.7) * 0.12;
       renderer.render(scene, camera);
-      frame = requestAnimationFrame(render);
     };
     frame = requestAnimationFrame(render);
 
@@ -121,6 +170,7 @@ export function HeroSpaceship3D() {
       alive = false;
       cancelAnimationFrame(frame);
       observer.disconnect();
+      visibility.disconnect();
       host.removeEventListener("pointerdown", down);
       host.removeEventListener("pointermove", move);
       host.removeEventListener("pointerup", up);
@@ -139,9 +189,9 @@ export function HeroSpaceship3D() {
     };
   }, []);
 
-  return <div className="hero-spaceship-scene hero-native-ship" ref={mount} role="img" aria-label="Interactive 3D Cyberjet spacecraft. Drag to rotate it.">
-    {status === "loading" && <span className="hero-ship-status">LOADING CYBERJET 3D</span>}
-    {status === "error" && <span className="hero-ship-status">3D model unavailable</span>}
+  return <div className="hero-spaceship-scene hero-native-ship" ref={mount} role="img" aria-label="Interactive 3D neon Cyberjet spacecraft with animated engine flames. Drag to rotate it.">
+    {error && <span className="hero-ship-status">3D model unavailable</span>}
   </div>;
 }
+
 
