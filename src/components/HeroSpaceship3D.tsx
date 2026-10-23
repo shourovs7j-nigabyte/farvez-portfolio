@@ -29,18 +29,18 @@ export function HeroSpaceship3D() {
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.3;
+    renderer.toneMappingExposure = 1.1;
     host.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
     camera.position.set(0, 1.05, 10.5);
     camera.lookAt(0, 0, 0);
-    scene.add(new THREE.HemisphereLight(0xbaff78, 0x101d08, 2.4));
-    const key = new THREE.DirectionalLight(0xd8ffab, 3.3);
+    scene.add(new THREE.HemisphereLight(0xbaff78, 0x101d08, 1.6));
+    const key = new THREE.DirectionalLight(0xd8ffab, 2.2);
     key.position.set(-3, 5, 6);
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0x75ff18, 4.2);
+    const rim = new THREE.DirectionalLight(0x75ff18, 3.2);
     rim.position.set(4, 2, -4);
     scene.add(rim);
     const ship = new THREE.Group();
@@ -93,10 +93,16 @@ export function HeroSpaceship3D() {
         const materials = Array.isArray(part.material) ? part.material : [part.material];
         for (const material of materials) {
           if (!material?.isMeshStandardMaterial) continue;
-          material.color.set(0x9bff4e);
-          material.emissive.set(0x5bff12);
-          material.emissiveIntensity = 0.5;
-          material.metalness = Math.max(material.metalness, 0.55);
+          material.color.set(0xffffff);
+          material.emissive.set(0x1a9f08);
+          material.emissiveIntensity = 0.08;
+          material.metalness = Math.max(material.metalness, 0.65);
+          material.onBeforeCompile = (shader: any) => {
+            shader.fragmentShader = shader.fragmentShader.replace(
+              "#include <map_fragment>",
+              "#include <map_fragment>\nfloat hullLight = dot(diffuseColor.rgb, vec3(0.25, 0.62, 0.13));\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.18, 0.92, 0.07) * hullLight * 1.25, 0.88);"
+            );
+          };
           material.needsUpdate = true;
         }
       });
@@ -193,5 +199,7 @@ export function HeroSpaceship3D() {
     {error && <span className="hero-ship-status">3D model unavailable</span>}
   </div>;
 }
+
+
 
 
