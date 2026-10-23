@@ -18,6 +18,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <head>
         <meta name="theme-color" content="#000000" />
+        <link rel="preload" href="/assets/cyberjet-web-meshopt.glb" as="fetch" type="model/gltf-binary" crossOrigin="anonymous" />
         <style>{`html,body{background:#000;color:#f3f6f1} .coverage-art-live img{filter:hue-rotate(238deg) saturate(1.35) brightness(.88)}`}</style>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -27,3 +28,4 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     </html>
   );
 }
+

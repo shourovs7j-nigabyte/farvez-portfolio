@@ -260,7 +260,7 @@ img { display:block; max-width:100% }
 .hero-projected-3d > img { display:block; width:100%; max-width:620px; height:auto; user-select:none; pointer-events:none; mix-blend-mode:screen }
 .hero-projected-3d.is-ready > img { display:none }
 .hero-projected-3d canvas { grid-area:1/1; pointer-events:none }
-.hero-spaceship-scene canvas { display:block; width:100%; height:100%; filter:drop-shadow(0 0 22px rgba(161,255,51,.2)) }
+.hero-spaceship-scene canvas { display:block; width:100%; height:100%;  }
 .hero-spaceship-fallback-icon { display:none }
 .hero-spaceship-fallback .hero-spaceship-fallback-icon { display:grid; place-items:center; height:100%; color:#b5ff49; font-size:clamp(130px,22vw,250px); text-shadow:0 0 35px #79ff27 }
 .hero-code-canvas.is-ready + .hero-code-fallback { opacity:0 }
@@ -317,6 +317,7 @@ img { display:block; max-width:100% }
 /* The selected Sketchfab model is rendered in its interactive viewer. */
 
 .hero-native-ship { display:grid; place-items:center; background:none; isolation:isolate }
-.hero-native-ship canvas { position:absolute; inset:0; width:100%; height:100%; filter:drop-shadow(0 0 18px rgba(121,255,39,.18)) }
+.hero-native-ship canvas { position:absolute; inset:0; width:100%; height:100%;  }
 .hero-ship-status { position:relative; z-index:1; color:#b5ff49; font-size:11px; font-weight:800; letter-spacing:.22em; text-shadow:0 0 18px rgba(163,255,18,.5) }
+
 
