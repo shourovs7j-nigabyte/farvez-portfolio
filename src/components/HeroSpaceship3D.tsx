@@ -46,34 +46,34 @@ export function HeroSpaceship3D() {
     const ship = new THREE.Group();
     scene.add(ship);
 
-    // Organic shader flames stay attached to the engines as the model rotates.
+    // Layered tapered volumes let the exhaust read from every drag angle.
     const flameUniforms: Array<{ uTime: { value: number }; uSeed: { value: number } }> = [];
     for (const [y, z, seed] of [[-0.17, -0.55, 0.3], [0.08, 0, 1.5], [-0.17, 0.55, 2.8]]) {
-      const uniforms = { uTime: { value: 0 }, uSeed: { value: seed } };
-      const material = new THREE.ShaderMaterial({
-        uniforms,
-        transparent: true,
-        depthWrite: false,
-        depthTest: false,
-        blending: THREE.AdditiveBlending,
-        side: THREE.DoubleSide,
-        vertexShader: "varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
-        fragmentShader: `varying vec2 vUv; uniform float uTime; uniform float uSeed;
-          void main(){float travel=1.-vUv.x;float n=sin(vUv.x*32.-uTime*19.+uSeed)*.11+sin(vUv.x*67.+uTime*27.+uSeed*3.)*.055;
-          float width=mix(.38,.015,travel)*(1.+n);float across=abs(vUv.y-.5);
-          float body=1.-smoothstep(width*.65,width,across);float fade=smoothstep(0.,.12,vUv.x)*smoothstep(0.,.25,travel);
-          float flicker=.83+.17*sin(uTime*34.+vUv.x*23.+uSeed);
-          vec3 orange=vec3(1.,.21,.018);vec3 gold=vec3(1.,.66,.09);vec3 core=vec3(1.,.96,.7);
-          vec3 color=mix(orange,gold,smoothstep(.08,.8,vUv.x));color=mix(color,core,1.-smoothstep(.04,.13,across));
-          gl_FragColor=vec4(color,body*fade*flicker*.93);}`,
-      });
-      const flame = new THREE.Mesh(new THREE.PlaneGeometry(1.35, 0.72), material);
-      flame.position.set(-3.35, y, z);
-      flame.renderOrder = 10;
-      ship.add(flame);
-      flameUniforms.push(uniforms);
-    }
-    const exhaustGlow = new THREE.PointLight(0xff9a31, 3.5, 4.5);
+      for (const [layer, radius, length] of [[0, 0.22, 1.7], [1, 0.13, 1.4], [2, 0.065, 1.18]]) {
+        const uniforms = { uTime: { value: 0 }, uSeed: { value: seed + layer * 0.7 } };
+        const material = new THREE.ShaderMaterial({
+          uniforms,
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          side: THREE.DoubleSide,
+          vertexShader: `uniform float uTime; uniform float uSeed; varying float vAlong;
+            void main(){vAlong=uv.y;vec3 p=position;float wave=sin(uv.y*19.-uTime*17.+uSeed)*.09+sin(uv.y*39.+uTime*24.+uSeed)*.04;
+            p.xz*=1.+wave*uv.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+          fragmentShader: `uniform float uTime; uniform float uSeed; varying float vAlong;
+            void main(){float pulse=.82+.18*sin(uTime*25.+vAlong*18.+uSeed);float fade=smoothstep(0.,.16,vAlong)*(1.-smoothstep(.72,1.,vAlong));
+            vec3 base=vec3(.33,.98,.06);vec3 amber=vec3(1.,.48,.025);vec3 hot=vec3(1.,.94,.54);
+            vec3 color=${layer === 0 ? 'mix(base,amber,vAlong*.7)' : layer === 1 ? 'mix(amber,hot,vAlong*.7)' : 'hot'};
+            gl_FragColor=vec4(color,fade*pulse*${layer === 0 ? '.38' : layer === 1 ? '.58' : '.76'});}`,
+        });
+        const flame = new THREE.Mesh(new THREE.ConeGeometry(radius, length, 16, 12, true), material);
+        flame.rotation.z = Math.PI / 2;
+        flame.position.set(-3.38 + layer * 0.09, y, z);
+        flame.renderOrder = 10 + layer;
+        ship.add(flame);
+        flameUniforms.push(uniforms);
+      }
+    }    const exhaustGlow = new THREE.PointLight(0xff9a31, 3.5, 4.5);
     exhaustGlow.position.set(-2.9, 0, 0);
     ship.add(exhaustGlow);
 
@@ -93,17 +93,17 @@ export function HeroSpaceship3D() {
         const materials = Array.isArray(part.material) ? part.material : [part.material];
         for (const material of materials) {
           if (!material?.isMeshStandardMaterial) continue;
-          material.color.set(0xffffff);
-          material.emissive.set(0x1a9f08);
-          material.emissiveIntensity = 0.08;
-          material.metalness = Math.max(material.metalness, 0.65);
-          material.onBeforeCompile = (shader: any) => {
+          material.color.set(material.map ? 0xffffff : 0x222d28);
+          material.emissive.set(0x071609);
+          material.emissiveIntensity = 0.12;
+          material.metalness = Math.max(material.metalness, 0.8);
+          material.roughness = Math.max(material.roughness, 0.3);
+          if (material.map) material.onBeforeCompile = (shader: any) => {
             shader.fragmentShader = shader.fragmentShader.replace(
               "#include <map_fragment>",
-              "#include <map_fragment>\nfloat hullLight = dot(diffuseColor.rgb, vec3(0.25, 0.62, 0.13));\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.18, 0.92, 0.07) * hullLight * 1.25, 0.88);"
+              "#include <map_fragment>\nfloat hullLight = dot(diffuseColor.rgb, vec3(0.21, 0.65, 0.14));\nfloat neonLine = smoothstep(0.36, 0.77, hullLight);\nvec3 graphite = vec3(0.075, 0.11, 0.095) + vec3(0.22, 0.27, 0.20) * hullLight;\ndiffuseColor.rgb = mix(graphite, vec3(0.29, 0.96, 0.045) * (0.65 + hullLight * 0.4), neonLine * 0.77);"
             );
-          };
-          material.needsUpdate = true;
+          };          material.needsUpdate = true;
         }
       });
       ship.add(model);
