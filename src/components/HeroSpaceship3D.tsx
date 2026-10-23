@@ -76,8 +76,8 @@ export function HeroSpaceship3D() {
     let dragging = false;
     let lastX = 0;
     let lastY = 0;
-    let targetX = 0;
-    let targetY = 0;
+    let targetX = 0.72;
+    let targetY = -0.32;
     const down = (event: PointerEvent) => {
       if (event.pointerType === "mouse" && event.button !== 0) return;
       dragging = true;
@@ -89,7 +89,7 @@ export function HeroSpaceship3D() {
     const move = (event: PointerEvent) => {
       if (!dragging) return;
       targetY += (event.clientX - lastX) * 0.008;
-      targetX = THREE.MathUtils.clamp(targetX + (event.clientY - lastY) * 0.006, -0.55, 0.55);
+      targetX = THREE.MathUtils.clamp(targetX + (event.clientY - lastY) * 0.006, -1.2, 1.2);
       lastX = event.clientX;
       lastY = event.clientY;
     };
@@ -110,7 +110,7 @@ export function HeroSpaceship3D() {
       if (!alive) return;
       const t = clock.getElapsedTime();
       ship.rotation.y = THREE.MathUtils.lerp(ship.rotation.y, targetY + (reduced ? 0 : Math.sin(t * 0.28) * 0.14), 0.055);
-      ship.rotation.x = THREE.MathUtils.lerp(ship.rotation.x, targetX - 0.08, 0.055);
+      ship.rotation.x = THREE.MathUtils.lerp(ship.rotation.x, targetX, 0.055);
       ship.position.y = reduced ? 0 : Math.sin(t * 0.7) * 0.12;
       renderer.render(scene, camera);
       frame = requestAnimationFrame(render);
@@ -144,3 +144,4 @@ export function HeroSpaceship3D() {
     {status === "error" && <span className="hero-ship-status">3D model unavailable</span>}
   </div>;
 }
+
