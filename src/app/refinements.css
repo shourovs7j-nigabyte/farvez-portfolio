@@ -117,3 +117,7 @@ body.entry-locked { overflow:hidden; }
 .map-routes-live.is-live .map-route-group.is-featured .route-halo-live{opacity:.1}
 .map-routes-live.is-live .map-route-group.is-selected .route-halo-live{opacity:.3}
 @media (prefers-reduced-motion:reduce){.map-routes-live .route-run-live{opacity:.3;stroke-dashoffset:0}.map-routes-live .map-route-group.is-featured .route-run-live{opacity:.6}.map-routes-live .map-route-group.is-selected .route-run-live{opacity:1}}
+/* Keep the route origin and selected destination crisp, without roaming rings. */
+.world-map-live .map-pin-live.is-active::after{display:none}
+.map-routes-live.is-live .route-run-live{animation-duration:2.7s;animation-timing-function:cubic-bezier(.18,.65,.28,1)}
+.map-routes-live.is-live .map-route-group.is-selected .route-run-live{stroke-width:2.25}
