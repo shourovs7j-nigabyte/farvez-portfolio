@@ -20,7 +20,10 @@ const featuredDestinations = ["United States", "United Kingdom", "United Arab Em
 
 function routePath(from: Country, to: Country) {
   const x1 = from.x * 10, y1 = from.y * 5, x2 = to.x * 10, y2 = to.y * 5;
-  const controlY = Math.max(15, Math.min(y1, y2) - Math.max(25, Math.abs(x1 - x2) * 0.13));
+  const distance = Math.hypot(x2 - x1, y2 - y1);
+  const bend = Math.min(75, Math.max(12, distance * 0.1));
+  const direction = to.y > from.y + 5 ? 1 : -1;
+  const controlY = (y1 + y2) / 2 + bend * direction;
   return `M ${x1} ${y1} Q ${(x1 + x2) / 2} ${controlY} ${x2} ${y2}`;
 }
 
@@ -75,10 +78,8 @@ export function WhyMe() {
                 return <g key={country.name} className={`map-route-group${isSelected ? " is-selected" : ""}${isFeatured ? " is-featured" : ""}`}>
                   <path className="route-halo-live" d={path} pathLength={1} />
                   <path className="route-run-live" d={path} pathLength={1} />
-                  {isSelected && <circle className="route-tracer-live" r="4"><animateMotion dur="2.4s" path={path} repeatCount="indefinite" /></circle>}
                 </g>;
               })}
-              <circle cx={origin.x * 10} cy={origin.y * 5} r="16" className="map-origin-halo-live" />
               <circle cx={origin.x * 10} cy={origin.y * 5} r="5" className="map-origin-live" />
             </svg>
             {countries.map((country) => <button key={country.name} className={`map-pin-live${active === country.name ? " is-active" : ""}${country.name === "Bangladesh" ? " is-origin" : ""}`} style={{ left: `${country.x}%`, top: `${country.y}%` }} type="button" title={country.name} aria-label={`${country.name}${country.name === "Bangladesh" ? ", route origin" : ", select destination"}`} aria-pressed={active === country.name} onClick={(event) => { event.stopPropagation(); chooseDestination(country.name); }}><span /></button>)}
