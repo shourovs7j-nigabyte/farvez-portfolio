@@ -4,8 +4,8 @@ import "./refinements.css";
 import { SparkBackground } from "@/components/SparkBackground";
 
 export const metadata: Metadata = {
-  title: "Farvez Hossen | Full Stack & AI Development Agency",
-  description: "Farvez Hossen builds mobile apps, AI products, SaaS platforms, websites, and business automations.",
+  title: "Niga_Byte | Independent Technology Directory",
+  description: "An independent guide to ZenexCloud services and Betopia software products, with informational links and no affiliate tracking.",
   icons: {
     icon: [{ url: "/favicon.png", type: "image/png" }],
     shortcut: "/favicon.png",

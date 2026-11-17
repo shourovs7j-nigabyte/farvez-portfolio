@@ -2,7 +2,7 @@
 
 import { useRef, type PointerEvent } from "react";
 
-const title = "Technology that works. Experiences people remember.";
+const title = "Niga_Byte";
 
 export function CursorTiltHeading() {
   const heading = useRef<HTMLHeadingElement>(null);

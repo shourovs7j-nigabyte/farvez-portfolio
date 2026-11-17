@@ -1,30 +1,27 @@
-import Image from "next/image";
-import type { CSSProperties } from "react";
-import { liveApps } from "@/data/content";
+import { betopiaProducts } from "@/data/content";
 import { SectionHeading } from "./SectionHeading";
 import { HoverLetters } from "./HoverLetters";
 
 export function LiveProjects() {
   return (
     <section className="section" id="live-projects"><div className="container">
-      <SectionHeading title="Live Mobile Apps." description="Explore published mobile experiences across AI, lifestyle, mobility, healthcare, services, travel, and fitness." />
-      <div className="app-grid">{liveApps.map((app) => (
-        <a className={`app-card motion-card motion-surface${app.landscape ? " is-landscape" : ""}`} key={app.name} href={app.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${app.name} on ${app.platform}`} style={{ "--app-accent": app.colors.split(",")[0] } as CSSProperties}>
-          <div className="app-visual">
-            <div className="phone">
-              <span className="phone-side-button phone-action-button" aria-hidden="true" />
-              <span className="phone-side-button phone-volume-up" aria-hidden="true" />
-              <span className="phone-side-button phone-volume-down" aria-hidden="true" />
-              <div className="phone-screen">
-                {app.screenshot ? <Image src={`/assets/live-apps/${app.screenshot}`} alt={`${app.name} app screen`} fill sizes="(max-width: 600px) 70vw, 18vw" /> : <div className="app-screen-unavailable"><strong>{app.name}</strong><span>Store preview unavailable</span></div>}
-                <span className="phone-notch" aria-hidden="true" />
-                <span className="phone-bar" aria-hidden="true" />
-              </div>
-            </div>
+      <SectionHeading kicker="Betopia" title="Business Products." description="Explore ten products from Betopia, spanning enterprise AI, cloud infrastructure, healthcare, education, communications, and customer support." />
+      <div className="app-grid">{betopiaProducts.map((product, index) => (
+        <a className="app-card product-card motion-card motion-surface" key={product.name} href={product.url} target="_blank" rel="noopener noreferrer" aria-label={`View ${product.name} on Betopia (opens in a new tab)`}>
+          <div className="product-visual" aria-hidden="true">
+            <span className="product-visual-brand">BETOPIA PRODUCT</span>
+            <strong>{product.name}</strong>
+            <span className="product-visual-index">{String(index + 1).padStart(2, "0")} / 10</span>
           </div>
-          <div className="app-meta"><span className="eyebrow-text">{app.category}</span><div className="app-title"><h3><HoverLetters text={app.name} /></h3></div><span>{app.platform} · View app ↗</span></div>
+          <div className="app-meta">
+            <span className="eyebrow-text">{product.category}</span>
+            <div className="app-title"><h3><HoverLetters text={product.name} /></h3></div>
+            <p className="product-description">{product.description}</p>
+            <span>Official product details · View ↗</span>
+          </div>
         </a>
       ))}</div>
+      <p className="section-disclosure">Independent referral disclosure: These are informational links; no affiliate tracking or referral compensation is used here.</p>
     </div></section>
   );
 }
