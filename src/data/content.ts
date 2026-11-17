@@ -1,7 +1,7 @@
 export type CloudService = { id: string; title: string; description: string; coverLabel: string; url: string };
 export const cloudServices: CloudService[] = [
   { id: "hosting", title: "Web & WordPress Hosting", description: "NVMe-powered hosting for websites and WordPress, with SSL, cPanel, and business-ready tools.", coverLabel: "WEB HOSTING", url: "https://clients.zenexcloud.com/index.php?rp=/store/web-hosting" },
-  { id: "vps", title: "Virtual Private Servers", description: "Linux and Windows VPS options with dedicated resources, NVMe storage, and root access.", coverLabel: "VIRTUAL SERVERS", url: "https://zenexcloud.com/hosting" },
+  { id: "vps", title: "Virtual Private Servers", description: "Linux and Windows VPS options with dedicated resources, NVMe storage, and root access.", coverLabel: "VIRTUAL SERVERS", url: "https://zenexcloud.com/vps" },
   { id: "storage", title: "S3 Object Storage", description: "S3-compatible cloud storage for application files, media, and backups.", coverLabel: "OBJECT STORAGE", url: "https://zenexcloud.com/s3-bucket" },
   { id: "domains-email", title: "Domains & Business Email", description: "Explore domain registration and professional email services through ZenexCloud.", coverLabel: "DOMAINS & EMAIL", url: "https://zenexcloud.com/business-email" },
 ];
