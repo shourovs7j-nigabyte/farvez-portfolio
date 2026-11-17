@@ -20,10 +20,6 @@ export function ProjectFollow() {
         <div className="figma-preview"><Image src={`/assets/figma-${project.image}.png`} alt={`${project.name} Figma design preview`} fill sizes="(max-width: 650px) 85vw, (max-width: 1200px) 45vw, 23vw" /></div>
         <div className="figma-details"><span>0{index + 1} / FIGMA DESIGN</span><h3>{project.name}</h3><p>{project.type}</p><b aria-hidden="true">↗</b></div>
       </a>)}
-      {[9, 10].map(number => <div className="figma-card figma-pending" key={number} aria-label={`Figma design ${number} awaiting link`}>
-        <div className="figma-preview figma-pending-visual"><span>F</span></div>
-        <div className="figma-details"><span>{number} / FIGMA DESIGN</span><h3>Coming soon</h3><p>Figma link pending</p></div>
-      </div>)}
     </div>
   </div></section>;
 }

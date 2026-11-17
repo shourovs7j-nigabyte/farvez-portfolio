@@ -36,11 +36,11 @@ export function HeroSpaceship3D() {
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
     camera.position.set(0, 1.05, 10.5);
     camera.lookAt(0, 0, 0);
-    scene.add(new THREE.HemisphereLight(0xbaff78, 0x101d08, 1.6));
-    const key = new THREE.DirectionalLight(0xd8ffab, 2.2);
+    scene.add(new THREE.HemisphereLight(0xd5dfd0, 0x263322, 1.35));
+    const key = new THREE.DirectionalLight(0xf1f3e9, 1.95);
     key.position.set(-3, 5, 6);
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0x75ff18, 3.2);
+    const rim = new THREE.DirectionalLight(0x789b77, 1.05);
     rim.position.set(4, 2, -4);
     scene.add(rim);
     const ship = new THREE.Group();
@@ -62,9 +62,9 @@ export function HeroSpaceship3D() {
             p.xz*=1.+wave*uv.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
           fragmentShader: `uniform float uTime; uniform float uSeed; varying float vAlong;
             void main(){float pulse=.82+.18*sin(uTime*25.+vAlong*18.+uSeed);float fade=smoothstep(0.,.16,vAlong)*(1.-smoothstep(.72,1.,vAlong));
-            vec3 base=vec3(.33,.98,.06);vec3 amber=vec3(1.,.48,.025);vec3 hot=vec3(1.,.94,.54);
+            vec3 base=vec3(.42,.62,.28);vec3 amber=vec3(1.,.48,.025);vec3 hot=vec3(1.,.94,.54);
             vec3 color=${layer === 0 ? 'mix(base,amber,vAlong*.7)' : layer === 1 ? 'mix(amber,hot,vAlong*.7)' : 'hot'};
-            gl_FragColor=vec4(color,fade*pulse*${layer === 0 ? '.38' : layer === 1 ? '.58' : '.76'});}`,
+            gl_FragColor=vec4(color,fade*pulse*${layer === 0 ? '.26' : layer === 1 ? '.39' : '.56'});}`,
         });
         const flame = new THREE.Mesh(new THREE.ConeGeometry(radius, length, 16, 12, true), material);
         flame.rotation.z = Math.PI / 2;
@@ -73,7 +73,7 @@ export function HeroSpaceship3D() {
         ship.add(flame);
         flameUniforms.push(uniforms);
       }
-    }    const exhaustGlow = new THREE.PointLight(0xff9a31, 3.5, 4.5);
+    }    const exhaustGlow = new THREE.PointLight(0xd89554, 1.7, 4.5);
     exhaustGlow.position.set(-2.9, 0, 0);
     ship.add(exhaustGlow);
 
@@ -93,15 +93,15 @@ export function HeroSpaceship3D() {
         const materials = Array.isArray(part.material) ? part.material : [part.material];
         for (const material of materials) {
           if (!material?.isMeshStandardMaterial) continue;
-          material.color.set(material.map ? 0xffffff : 0x222d28);
-          material.emissive.set(0x071609);
-          material.emissiveIntensity = 0.12;
+          material.color.set(material.map ? 0xffffff : 0x344238);
+          material.emissive.set(0x102515);
+          material.emissiveIntensity = 0.16;
           material.metalness = Math.max(material.metalness, 0.8);
           material.roughness = Math.max(material.roughness, 0.3);
           if (material.map) material.onBeforeCompile = (shader: any) => {
             shader.fragmentShader = shader.fragmentShader.replace(
               "#include <map_fragment>",
-              "#include <map_fragment>\nfloat hullLight = dot(diffuseColor.rgb, vec3(0.21, 0.65, 0.14));\nfloat neonLine = smoothstep(0.36, 0.77, hullLight);\nvec3 graphite = vec3(0.075, 0.11, 0.095) + vec3(0.22, 0.27, 0.20) * hullLight;\ndiffuseColor.rgb = mix(graphite, vec3(0.29, 0.96, 0.045) * (0.65 + hullLight * 0.4), neonLine * 0.77);"
+              "#include <map_fragment>\nfloat hullLight = dot(diffuseColor.rgb, vec3(0.21, 0.65, 0.14));\nfloat neonLine = smoothstep(0.36, 0.77, hullLight);\nvec3 graphite = vec3(0.075, 0.11, 0.095) + vec3(0.22, 0.27, 0.20) * hullLight;\ndiffuseColor.rgb = mix(graphite, vec3(0.42, 0.58, 0.34) * (0.65 + hullLight * 0.4), neonLine * 0.48);"
             );
           };          material.needsUpdate = true;
         }
@@ -164,10 +164,15 @@ export function HeroSpaceship3D() {
       if (!inView || document.hidden || now - lastRender < 33) return;
       lastRender = now;
       const t = clock.getElapsedTime();
-      for (const uniforms of flameUniforms) uniforms.uTime.value = t;
-      ship.rotation.y = THREE.MathUtils.lerp(ship.rotation.y, targetY + (reduced ? 0 : Math.sin(t * 0.28) * 0.14), 0.09);
-      ship.rotation.x = THREE.MathUtils.lerp(ship.rotation.x, targetX, 0.09);
-      ship.position.y = reduced ? 0 : Math.sin(t * 0.7) * 0.12;
+      for (const uniforms of flameUniforms) uniforms.uTime.value = reduced ? 0 : t;
+      if (reduced) {
+        ship.rotation.set(targetX, targetY, 0);
+        ship.position.y = 0;
+      } else {
+        ship.rotation.y = THREE.MathUtils.lerp(ship.rotation.y, targetY + Math.sin(t * 0.28) * 0.08, 0.09);
+        ship.rotation.x = THREE.MathUtils.lerp(ship.rotation.x, targetX, 0.09);
+        ship.position.y = Math.sin(t * 0.7) * 0.07;
+      }
       renderer.render(scene, camera);
     };
     frame = requestAnimationFrame(render);

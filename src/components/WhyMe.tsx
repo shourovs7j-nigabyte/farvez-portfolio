@@ -2,9 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { proofPoints } from "@/data/content";
 import { SectionHeading } from "./SectionHeading";
-import { HoverLetters } from "./HoverLetters";
 
 type Country = { name: string; x: number; y: number };
 
@@ -61,14 +59,13 @@ export function WhyMe() {
 
   return (
     <section className="section" id="why-me">
-      
       <div className="container">
+        <SectionHeading kicker="About Farvez" title="Global connections." description="Based in Bangladesh, Farvez’s portfolio includes collaborations across regions. Explore the map to browse represented locations." />
         <div className="map-block-live">
           <div className="map-header-live">
-            <div><span className="map-label-live">GLOBAL REACH</span><h2 className="map-title-live">World Domination.</h2><p className="map-intro-live">Routes radiate together from Bangladesh to client destinations worldwide. Select a country to highlight its connection.</p></div>
-            <span className="map-caption-live"><i className="live-dot" /> 55 destinations</span>
+            <div><span className="map-label-live">CLIENT LOCATIONS</span><h2 className="map-title-live">Around the world.</h2><p className="map-intro-live">Choose a pin or search a country to highlight a location in the portfolio.</p></div>
           </div>
-          <div ref={mapRef} className="world-map-live" onClick={selectNearest} role="group" aria-label="Interactive world map showing simultaneous routes from Bangladesh to client destinations worldwide.">
+          <div ref={mapRef} className="world-map-live" onClick={selectNearest} role="group" aria-label="Interactive world map showing portfolio locations connected to Bangladesh.">
             <div className="coverage-art-live"><Image src="/assets/why-me/global-network-map-v3.png" alt="World map with green illuminated client regions" fill sizes="(max-width: 1600px) 100vw, 1300px" priority /></div>
             <svg className={`map-routes-live${routesStarted ? " is-live" : ""}`} viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
               {clients.map((country) => {
@@ -82,22 +79,17 @@ export function WhyMe() {
               })}
               <circle cx={origin.x * 10} cy={origin.y * 5} r="5" className="map-origin-live" />
             </svg>
-            {countries.map((country) => <button key={country.name} className={`map-pin-live${active === country.name ? " is-active" : ""}${country.name === "Bangladesh" ? " is-origin" : ""}`} style={{ left: `${country.x}%`, top: `${country.y}%` }} type="button" title={country.name} aria-label={`${country.name}${country.name === "Bangladesh" ? ", route origin" : ", select destination"}`} aria-pressed={active === country.name} onClick={(event) => { event.stopPropagation(); chooseDestination(country.name); }}><span /></button>)}
+            {countries.map((country) => <button key={country.name} className={`map-pin-live${active === country.name ? " is-active" : ""}${country.name === "Bangladesh" ? " is-origin" : ""}`} style={{ left: `${country.x}%`, top: `${country.y}%` }} type="button" title={country.name} aria-label={`${country.name}${country.name === "Bangladesh" ? ", home location" : ", select portfolio location"}`} aria-pressed={active === country.name} onClick={(event) => { event.stopPropagation(); chooseDestination(country.name); }}><span /></button>)}
             <span className="origin-label-live">Bangladesh · origin</span>
-            <div className="map-country-card-live" aria-live="polite"><span>SELECTED DESTINATION</span><strong>{active}</strong><small>Route from Bangladesh</small></div>
-            <span className="map-hint-live">All routes live · tap a destination to highlight</span>
+            <div className="map-country-card-live" aria-live="polite"><span>PORTFOLIO LOCATION</span><strong>{active}</strong><small>Connected to Bangladesh</small></div>
+            <span className="map-hint-live">Select a location</span>
           </div>
-          <div className="coverage-legend-live"><span><i />Client regions</span><span><i className="other-land" />Other land</span><span><i className="route-key" />Live route</span></div>
-          <label className="country-search-live"><span aria-hidden="true">⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search all client countries" aria-label="Search countries" /><kbd>{filtered.length} countries</kbd></label>
+          <div className="coverage-legend-live"><span><i />Portfolio locations</span><span><i className="other-land" />Other land</span><span><i className="route-key" />Connection</span></div>
+          <label className="country-search-live"><span aria-hidden="true">⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search portfolio locations" aria-label="Search portfolio locations" /></label>
           <div className={`route-controls-live${showAllCountries || query ? " is-expanded" : ""}`} aria-label="Select a destination country">{filtered.slice(0, showAllCountries || query ? filtered.length : 12).map((country) => <button type="button" key={country.name} aria-pressed={active === country.name} className={`route-button-live${active === country.name ? " is-active" : ""}`} onClick={() => chooseDestination(country.name)}>{country.name}</button>)}{filtered.length === 0 && <span>No country found.</span>}</div>
-          {filtered.length > 12 && <button className="route-more-live" type="button" aria-expanded={showAllCountries} onClick={() => setShowAllCountries((shown) => !shown)}>{showAllCountries ? "Show fewer countries" : `See all ${filtered.length} countries`}<span aria-hidden="true">↓</span></button>}
-          <p className="route-summary-live" aria-live="polite">All routes from <strong>Bangladesh</strong> <span aria-hidden="true">→</span> <strong>55 destinations</strong> · Highlighted: <strong>{active}</strong><i className="live-dot" /></p>
-          <div className="map-stats-live"><div><strong>50+</strong><span>Countries served</span></div><div><strong>Worldwide</strong><span>Remote collaboration</span></div><div><strong>Daily / weekly</strong><span>Project meetings</span></div><div><strong>24/7</strong><span>Availability</span></div></div>
+          {filtered.length > 12 && <button className="route-more-live" type="button" aria-expanded={showAllCountries} onClick={() => setShowAllCountries((shown) => !shown)}>{showAllCountries ? "Show fewer locations" : "Show all locations"}<span aria-hidden="true">↓</span></button>}
+          <p className="route-summary-live" aria-live="polite">Portfolio location: <strong>{active}</strong></p>
         </div>
-        <SectionHeading kicker="Built for serious delivery" title="Why work with me?" description="A complete product team, transparent process, and long-term accountability from kickoff to scale." />
-        <div className="status-strip"><span><i />Delivery system online</span><strong>8 operating guarantees</strong><em>8 / 8</em></div>
-        <div className="proof-grid">{proofPoints.map(([title, description], index) => <article className="proof-card motion-card motion-surface" key={title}><span>{String(index + 1).padStart(2, "0")}</span><h3><HoverLetters text={title} /></h3><p>{description}</p></article>)}</div>
-        <div className="milestones"><span>01 Strategy & UI</span><span>02 Design implementation</span><span>03 Backend, APIs & DevOps</span><span>04 Testing & deployment</span></div>
       </div>
     </section>
   );
