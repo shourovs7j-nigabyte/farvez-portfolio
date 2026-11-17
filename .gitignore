@@ -6,3 +6,5 @@ out/
 work/
 outputs/
 .repo-metadata/
+.vercel
+.env*
