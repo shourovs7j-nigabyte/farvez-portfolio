@@ -1,73 +1,9 @@
-export const fiverrProfile = "https://www.fiverr.com/farvez_hossen";
-export const fiverrInbox = "https://www.fiverr.com/inbox/farvez_hossen";
-
-export type Gig = {
-  id: string; title: string; description: string; price: number; url: string; image: string;
-  imageWidth: number; imageHeight: number;
-};
-
-// Original full-resolution Fiverr cover artwork, stored locally.
-export const gigs: Gig[] = [
-  {
-    "id": "cross-platform",
-    "title": "Cross-Platform Development",
-    "description": "Mobile app development for Android and iOS, including AI app creation.",
-    "price": 205,
-    "url": "https://www.fiverr.com/farvez_hossen/reskin-and-modify-android-app-or-setup-codecanyon-code?ref_ctx_id=f3dc35a5d6ea4825805b0cf99f147605&pckg_id=1&source=seller_page",
-    "image": "/assets/gigs/cross-platform-mobile-app-development-ios-android.png",
-    "imageWidth": 1672,
-    "imageHeight": 941
-  },
-  {
-    "id": "ai-mobile",
-    "title": "AI Mobile Apps",
-    "description": "AI mobile app development, AI chatbots, and intelligent app experiences.",
-    "price": 395,
-    "url": "https://www.fiverr.com/farvez_hossen/do-ai-mobile-app-development-ai-chatbot-ai-website-ai-saas-as-ai-developer?ref_ctx_id=6a017643669a4b39a41d5e158b93d276&pckg_id=1&source=seller_page",
-    "image": "/assets/gigs/ai-mobile-hd.webp",
-    "imageWidth": 4000,
-    "imageHeight": 2416
-  },
-  {
-    "id": "app-design",
-    "title": "App Design",
-    "description": "Modern mobile app and website UI/UX design using Figma.",
-    "price": 295,
-    "url": "https://www.fiverr.com/farvez_hossen/do-ui-ux-design-for-mobile-app-and-website-design-using-figma?ref_ctx_id=6a017643669a4b39a41d5e158b93d276&pckg_id=1&source=seller_page",
-    "image": "/assets/gigs/app-design-hd.webp",
-    "imageWidth": 4000,
-    "imageHeight": 2416
-  },
-  {
-    "id": "ai-websites",
-    "title": "AI Websites & SaaS",
-    "description": "AI-powered SaaS, websites, cross-platform apps, and full-stack development.",
-    "price": 250,
-    "url": "https://www.fiverr.com/farvez_hossen/do-an-ai-job-portal-recruitment-website-with-resume-cover-letter-matching?ref_ctx_id=6a017643669a4b39a41d5e158b93d276&pckg_id=1&source=seller_page",
-    "image": "/assets/gigs/ai-websites-hd.webp",
-    "imageWidth": 1536,
-    "imageHeight": 1024
-  },
-  {
-    "id": "automation",
-    "title": "Automations & Agents",
-    "description": "AI agents, n8n workflows, RAG chatbots, and business automation.",
-    "price": 295,
-    "url": "https://www.fiverr.com/farvez_hossen/build-n8n-automation-n8n-ai-agent-n8n-workflow-automation-api-integrations?ref_ctx_id=6a017643669a4b39a41d5e158b93d276&pckg_id=1&source=seller_page",
-    "image": "/assets/gigs/automation-hd.webp",
-    "imageWidth": 4000,
-    "imageHeight": 2416
-  },
-  {
-    "id": "game-creation",
-    "title": "Full Game Creation",
-    "description": "3D mobile games, VR games, and metaverse experiences for Meta Quest.",
-    "price": 995,
-    "url": "https://www.fiverr.com/farvez_hossen/develop-ai-fitness-app-ai-nutrition-app-diet-app-and-meal-plan-for-you?ref_ctx_id=6a017643669a4b39a41d5e158b93d276&pckg_id=1&source=seller_page",
-    "image": "/assets/gigs/game-creation-hd.webp",
-    "imageWidth": 1536,
-    "imageHeight": 1024
-  }
+export type CloudService = { id: string; title: string; description: string; coverLabel: string; url: string };
+export const cloudServices: CloudService[] = [
+  { id: "hosting", title: "Web & WordPress Hosting", description: "NVMe-powered hosting for websites and WordPress, with SSL, cPanel, and business-ready tools.", coverLabel: "WEB HOSTING", url: "https://clients.zenexcloud.com/index.php?rp=/store/web-hosting" },
+  { id: "vps", title: "Virtual Private Servers", description: "Linux and Windows VPS options with dedicated resources, NVMe storage, and root access.", coverLabel: "VIRTUAL SERVERS", url: "https://zenexcloud.com/vps" },
+  { id: "storage", title: "S3 Object Storage", description: "S3-compatible cloud storage for application files, media, and backups.", coverLabel: "OBJECT STORAGE", url: "https://zenexcloud.com/s3-bucket" },
+  { id: "domains-email", title: "Domains & Business Email", description: "Explore domain registration and professional email services through ZenexCloud.", coverLabel: "DOMAINS & EMAIL", url: "https://zenexcloud.com/business-email" },
 ];
 
 export type ClientSite = { name: string; type: string; owner: string; image: string; url: string; chatbot?: boolean };
@@ -84,22 +20,18 @@ export const clientSites: ClientSite[] = [
   { name: "Blaze", type: "AI Marketing Chatbot", owner: "Blaze AI", image: "blaze-ai.png", url: "https://www.blaze.ai/", chatbot: true },
 ];
 
-export type LiveApp = { name: string; category: string; platform: string; icon?: string; screenshot?: string; url: string; colors: string; landscape?: boolean };
-export const liveApps: LiveApp[] = [
-  { name: "Towqi", category: "Services App", platform: "Google Play", screenshot: "towqi-screen.png", url: "https://play.google.com/store/apps/details?id=com.app.tuqi&hl=en", colors: "#53b4ff,#154db4" },
-  { name: "MindMate", category: "AI Mood Coach", platform: "Google Play", screenshot: "mindmate-screen.png", url: "https://play.google.com/store/apps/details?id=com.mindmate.moodtracker&hl=en", colors: "#7c5cff,#43bc96" },
-  { name: "Slatable", category: "Self Tape App", platform: "App Store", screenshot: "slatable-screen.jpg", url: "https://apps.apple.com/us/app/slatable-self-tape-yourself/id1080031696", colors: "#295d93,#d6e8ff" },
-  { name: "BookCabin", category: "Flights & Hotels", platform: "Google Play", screenshot: "bookcabin-screen.png", url: "https://play.google.com/store/apps/details?id=com.kabinkitatop.bookcabin&hl=en", colors: "#14a1b0,#f6b23c" },
-  { name: "Mimiq GO", category: "Connected Device App", platform: "App Store", screenshot: "mimiq-go-screen.jpg", url: "https://apps.apple.com/us/app/mimiq-go/id1307590126", colors: "#de7e45,#255887" },
-  { name: "Runwey", category: "Fashion Discovery App", platform: "Google Play", icon: "runwey-icon.png", screenshot: "runwey-screen.png", url: "https://play.google.com/store/apps/details?id=com.joshua.runwey", colors: "#111827,#ec4899" },
-  { name: "TopTop Football", category: "Football App", platform: "App Store", screenshot: "toptop-football-screen.jpg", url: "https://apps.apple.com/us/app/toptop-football/id6761208339", colors: "#115f3e,#3dda9b" },
-  { name: "Golazo Live", category: "Live Sports App", platform: "App Store", screenshot: "golazo-live-screen.jpg", url: "https://apps.apple.com/jm/app/golazo-live/id6753016723", colors: "#f45c32,#1a2b70" },
-  { name: "Tripadvisor", category: "Booking App", platform: "Google Play", icon: "tripadvisor-icon.png", screenshot: "tripadvisor-screen.jpg", url: "https://play.google.com/store/apps/details?id=com.tripadvisor.tripadvisor&hl=en", colors: "#00aa6c,#047857" },
-  { name: "Gocal", category: "Lifestyle App", platform: "Google Play", screenshot: "gocal-screen.png", url: "https://play.google.com/store/apps/details?id=com.br.gocal&hl=en", colors: "#ff8c35,#7b62cc" },
-  { name: "ChoreFit", category: "Chore & Calorie Tracker", platform: "App Store", screenshot: "chorefit-screen.jpg", url: "https://apps.apple.com/us/app/chorefit-track-chore-calories/id6753065929", colors: "#f3a93b,#e5466f" },
-  { name: "Top War", category: "Strategy Game", platform: "Google Play", screenshot: "top-war-screen.png", url: "https://play.google.com/store/apps/details?id=com.topwar.gp&pcampaignid=merch_published_cluster_promotion_battlestar_browse_all_games", colors: "#ffba37,#227bc2", landscape: true },
-  { name: "Buddy's Fast Food", category: "Food Ordering App", platform: "App Store", screenshot: "buddys-fast-food-screen.jpg", url: "https://apps.apple.com/ca/app/buddys-fast-food/id6762189130", colors: "#ed513d,#f9b737" },
-  { name: "SplitRide", category: "Ride Sharing App", platform: "Google Play", url: "https://play.google.com/store/apps/details?id=com.loopdigital.splitride&hl=en", colors: "#45a6d7,#1d4c79" },
+export type BetopiaProduct = { name: string; category: string; description: string; url: string };
+export const betopiaProducts: BetopiaProduct[] = [
+  { name: "Business Brain", category: "AI-powered business platform", description: "Connects factory, inventory, sales, and finance data with agents that propose actions for approval.", url: "https://getbusinessbrain.ai" },
+  { name: "Beto", category: "Private enterprise AI", description: "A private AI platform for organizations, deployable on QSor GPUs or a company’s own infrastructure.", url: "https://beto.sh" },
+  { name: "Joya", category: "AI receptionist", description: "A bilingual Bangla- and English-speaking AI receptionist for visitor questions and front-desk support.", url: "https://getjoya.ai" },
+  { name: "QSor", category: "AI cloud infrastructure", description: "Bangladesh-hosted GPU compute, serverless model APIs, and an agent runtime.", url: "https://qsor.cloud" },
+  { name: "Mail Campaign", category: "Corporate communications", description: "A private B2B emailing platform for employee campaigns, scheduling, segmentation, and analytics.", url: "https://www.betopialimited.com/products/mail-campaign" },
+  { name: "CareOS", category: "Hospital management", description: "Hospital operations software covering patient records, appointments, billing, pharmacy, and laboratory workflows.", url: "https://www.betopialimited.com/products/betopia-careos" },
+  { name: "EduOS", category: "Campus management", description: "Academic and administrative tools for courses, admissions, student records, and fee management.", url: "https://www.betopialimited.com/products/betopia-eduos" },
+  { name: "SMart IVR", category: "Voice automation", description: "An interactive voice response system for automated self-service and intelligent call routing.", url: "https://www.betopialimited.com/products/smart-ivr" },
+  { name: "Smart Class", category: "Digital learning", description: "A digital education solution combining student lifecycle, virtual learning, fee collection, and operations.", url: "https://www.betopialimited.com/products/betopia-smart-class" },
+  { name: "AI Chatbot", category: "Conversational AI", description: "An omnichannel conversational assistant for instant, multilingual customer support with human handoff.", url: "https://www.betopialimited.com/products/ai-chatbot" },
 ];
 
 export const automationSteps = [
