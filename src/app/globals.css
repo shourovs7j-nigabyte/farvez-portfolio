@@ -321,3 +321,42 @@ img { display:block; max-width:100% }
 .hero-ship-status { position:relative; z-index:1; color:#b5ff49; font-size:11px; font-weight:800; letter-spacing:.22em; text-shadow:0 0 18px rgba(163,255,18,.5) }
 
 
+
+/* One glass surface for the main navigation and its portrait link. */
+.site-header .desktop-nav {
+  border: 1px solid rgba(221, 255, 197, 0.23);
+  background: linear-gradient(180deg, rgba(226, 255, 212, 0.13), rgba(102, 148, 74, 0.055) 48%, rgba(14, 23, 10, 0.22));
+  box-shadow: inset 0 1px rgba(248, 255, 243, 0.17), inset 0 -1px rgba(163, 255, 18, 0.07), 0 10px 28px rgba(0, 0, 0, 0.24);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+}
+
+@media (min-width: 981px) {
+  .site-header .desktop-nav {
+    min-height: 68px;
+    padding-inline: 12px;
+    border-radius: 999px;
+  }
+
+  .desktop-nav .home-pill {
+    height: 64px;
+  }
+}
+
+@media (min-width: 981px) and (max-width: 1160px) {
+  .site-header .desktop-nav {
+    gap: 2px;
+    padding-inline: 8px;
+  }
+
+  .site-header .desktop-nav .nav-pill {
+    padding-inline: 7px;
+  }
+}
+
+@media (max-width: 980px) {
+  .site-header .desktop-nav {
+    border-radius: 26px;
+    background-color: rgba(9, 15, 7, 0.68);
+  }
+}
