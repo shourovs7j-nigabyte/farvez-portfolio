@@ -1,0 +1,44 @@
+.builder {
+  margin-top: clamp(2rem, 5vw, 4rem);
+  padding: clamp(1rem, 4vw, 2.5rem);
+  scroll-margin-top: 110px;
+  border: 1px solid #2d3e22;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at top left, #182111 0, #0a0d09 65%);
+  color: #f3f6f1;
+  color-scheme: dark;
+}
+
+.heading { margin-bottom: 1.5rem; }
+.heading h3 { margin: 0; font-family: Orbitron, sans-serif; font-size: clamp(1.25rem, 3vw, 2rem); }
+.heading p, .note { margin: .5rem 0 0; color: #b4c3af; }
+.grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; gap: clamp(1rem, 4vw, 2.5rem); }
+.controls { display: grid; gap: 1rem; }
+.summary { display: grid; gap: .9rem; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid #2d3e22; border-radius: 16px; background: #10160e; }
+.choices { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+.choices legend { margin-bottom: .5rem; font-weight: 700; }
+.choices label { display: inline-flex; align-items: center; gap: .45rem; padding: .55rem .7rem; min-height: 44px; border: 1px solid #405333; border-radius: 8px; color: #edf5e8; }
+.choices label:has(:checked) { background: #23351b; border-color: #a3ff12; }
+.choices input, .slider input { accent-color: #a3ff12; }
+.slider { display: block; min-width: 0; }
+.sliderHeading, .endpoints { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
+.sliderHeading strong { color: #b9ff71; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.slider input { display: block; width: 100%; min-height: 36px; margin: 0; }
+.endpoints { font-size: .85rem; color: #b4c3af; }
+.selection { display: grid; gap: .25rem; padding-top: .85rem; border-top: 1px solid #2d3e22; }
+.selection h4 { margin: 0; font-size: .9rem; }
+.selection strong { font-size: 1.05rem; color: #b9ff71; }
+.selection span, .note, .copyStatus { font-size: .85rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.actions :global(.button) { min-height: 44px; height: auto; max-width: 100%; padding: .55rem .75rem; font-size: .85rem; text-align: center; white-space: normal; }
+.actions button { cursor: pointer; }
+.copyStatus { color: #b9ff71; margin: 0; }
+.copyStatus:empty { display: none; }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (pointer: coarse) {
+  .slider input { min-height: 44px; }
+}
