@@ -2,6 +2,7 @@ import Image from "next/image";
 import { cloudServices } from "@/data/partner-offerings";
 import { SectionHeading } from "./SectionHeading";
 import { HoverLetters } from "./HoverLetters";
+import { CloudPackageBuilder } from "./CloudPackageBuilder";
 
 export function Services() {
   return (
@@ -23,6 +24,7 @@ export function Services() {
             </a>
           ))}
         </div>
+        <CloudPackageBuilder />
       </div>
     </section>
   );
