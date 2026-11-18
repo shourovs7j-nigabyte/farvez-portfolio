@@ -4,8 +4,8 @@ import "./refinements.css";
 import { SparkBackground } from "@/components/SparkBackground";
 
 export const metadata: Metadata = {
-  title: "Niga_Byte | Independent Technology Directory",
-  description: "An independent guide to ZenexCloud services and Betopia software products, with informational links and no affiliate tracking.",
+  title: "Niga_Byte | Cloud Services and Business Software",
+  description: "Explore ZenexCloud services and Betopia business products through Niga_Byte.",
   icons: {
     icon: [{ url: "/favicon.png", type: "image/png" }],
     shortcut: "/favicon.png",
