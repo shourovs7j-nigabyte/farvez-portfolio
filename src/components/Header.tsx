@@ -1,10 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
+import { fiverrInbox, fiverrProfile } from "@/data/content";
 import { HoverLetters } from "@/components/HoverLetters";
 
 const links = [
-  { href: "#services", label: "Services" },
+  { href: "#services", label: "Cloud Services" },
   { href: "#client-work", label: "SaaS | Website" },
   { href: "#live-projects", label: "Betopia Products" },
   { href: "#home", label: "Home", home: true },
@@ -51,7 +53,7 @@ export function Header() {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <a className="wordmark brand-pill motion-surface" href="#home" aria-label="Niga_Byte home"><HoverLetters text="NIGA_BYTE" /></a>
+        <a className="wordmark brand-pill motion-surface" href={fiverrProfile} target="_blank" rel="noopener noreferrer" aria-label="Niga_Byte on Fiverr"><HoverLetters text="NIGA_BYTE" /></a>
         <nav className={`desktop-nav ${open ? "is-open" : ""}`} aria-label="Main navigation">
           {links.map((link) => (
             <a
@@ -69,11 +71,11 @@ export function Header() {
                 }
               }}
             >
-              {link.home ? <span className="nav-home-wordmark" aria-hidden="true">NB</span> : <HoverLetters text={link.label} />}
+              {link.home ? <Image src="/farvez-profile-neon.webp" alt="" width={1231} height={1278} className="nav-home-logo" /> : <HoverLetters text={link.label} />}
             </a>
           ))}
         </nav>
-        <a className="inbox-pill motion-surface" href="#services"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3 11 18-8-8 18-2.5-7.5L3 11Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><path d="m10.5 13.5 5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg><HoverLetters text="EXPLORE SERVICES" /></a>
+        <a className="inbox-pill motion-surface" href={fiverrInbox} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3 11 18-8-8 18-2.5-7.5L3 11Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><path d="m10.5 13.5 5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg><HoverLetters text="FIVERR INBOX" /></a>
         <button className="menu-toggle" type="button" aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>{open ? "✕" : "☰"}</button>
       </div>
     </header>
