@@ -84,13 +84,6 @@ img { display:block; max-width:100% }
 .gig-card:focus-visible { outline:2px solid #a3ff12; outline-offset:5px }
 .gig-image { width:100%; overflow:hidden; background:#050505 }
 .gig-image img { display:block; width:100%; height:auto }
-.service-cover { aspect-ratio:1.78; display:flex; flex-direction:column; justify-content:space-between; padding:22px; background:radial-gradient(ellipse at 75% 20%,rgba(163,255,18,.16),transparent 42%),linear-gradient(135deg,#0d1608,#030503 72%); color:#baff5a; font:700 10px/1.3 Orbitron,Manrope,sans-serif; letter-spacing:.14em }
-.service-cover strong { color:#efffe0; font-size:clamp(17px,2vw,24px); letter-spacing:.05em }
-.product-visual { display:flex; min-height:270px; aspect-ratio:.78; flex-direction:column; justify-content:space-between; padding:22px; overflow:hidden; border:1px solid rgba(163,255,18,.16); border-radius:17px; background:radial-gradient(ellipse at 75% 18%,rgba(163,255,18,.16),transparent 40%),linear-gradient(145deg,#10190a,#040604 72%); color:#baff5a; font:700 10px/1.3 Orbitron,Manrope,sans-serif; letter-spacing:.12em }
-.product-visual strong { color:#efffe0; font-size:clamp(17px,2vw,23px); letter-spacing:.025em }
-.product-visual-index { color:#93a188 }
-.product-description { min-height:4.8em; margin:0 0 16px; color:var(--muted); font-size:13px; line-height:1.65 }
-.section-disclosure { margin:22px 0 0; color:var(--muted); font-size:12px; line-height:1.6 }
 .gig-details { display:flex; flex-direction:column; flex:1; padding:26px }
 .gig-copy { flex:1 }
 .gig-card h3 { margin:0 0 10px; font-size:19px; line-height:1.3; font-weight:800; color:#efffe0 }

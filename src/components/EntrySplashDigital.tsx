@@ -39,7 +39,7 @@ export function EntrySplashDigital() {
   if (phase === "done") return null;
 
   return (
-    <div className={`entry-splash entry-film${phase === "firing" ? " is-firing" : ""}`} role="dialog" aria-modal="true" aria-label="Enter Niga_Byte">
+    <div className={`entry-splash entry-film${phase === "firing" ? " is-firing" : ""}`} role="dialog" aria-modal="true" aria-label="Enter Farvez portfolio">
       <div className="entry-film-panel entry-film-panel-top" aria-hidden="true">
         <video ref={topVideoRef} className="entry-film-video" src="/assets/splash-circuit-pexels-31710198.mp4" muted autoPlay loop playsInline preload="auto" />
         <div className="entry-film-shade" />
@@ -53,11 +53,11 @@ export function EntrySplashDigital() {
         <div className="entry-film-shade" />
       </div>
       <div className="entry-film-content">
-        <span className="entry-film-label">NIGA_BYTE / PRODUCT DIRECTORY</span>
-        <button type="button" className="entry-film-button" onClick={() => setPhase("firing")} disabled={phase === "firing"} aria-label="Enter Niga_Byte directory">
+        <span className="entry-film-label">FARVEZ / DIGITAL EXPERIENCES</span>
+        <button type="button" className="entry-film-button" onClick={() => setPhase("firing")} disabled={phase === "firing"} aria-label="Power on and enter Farvez portfolio">
           <svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><path d="M44 26 12 60l32 34m32-68 32 34-32 34M73 18 48 102" stroke="currentColor" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </button>
-        <strong className="entry-film-name">N I G A _ B Y T E</strong>
+        <strong className="entry-film-name">F A R V E Z</strong>
         <span className="entry-film-prompt">PRESS TO ENTER</span>
       </div>
       <span className="entry-film-credit">Circuit footage: Chandresh Uike / Pexels</span>
